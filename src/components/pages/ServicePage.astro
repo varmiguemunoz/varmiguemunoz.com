@@ -1,0 +1,125 @@
+---
+import CloseBand from '@/components/home/CloseBand.astro';
+import FAQ from '@/components/home/FAQ.astro';
+import LatestPosts from '@/components/home/LatestPosts.astro';
+import MidCta from '@/components/home/MidCta.astro';
+import Process from '@/components/home/Process.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHeader from '@/components/shared/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { homeCopyFor } from '@/data/home';
+import { pagesCopyFor } from '@/data/pages';
+import type { Service } from '@/data/services';
+import { CAL_LINK, absoluteUrl, ogImagePath } from '@/data/site';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs, faqPage } from '@/lib/schema';
+
+interface Props {
+  service: Service;
+  locale: Locale;
+}
+
+const { service, locale } = Astro.props;
+const home = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const copy = pages.servicePage;
+const path = pathFor(locale, `/services/${service.slug}`);
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.services, path: pathFor(locale, '/services') },
+    { name: service.shortName, path },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.shortName,
+    serviceType: service.shortName,
+    description: service.metaDescription,
+    url: absoluteUrl(path),
+    provider: { '@id': PERSON_ID },
+    areaServed: ['United States', 'Latin America'],
+    availableLanguage: ['English', 'Spanish'],
+  },
+  faqPage(service.faqs),
+];
+---
+
+<Base title={service.metaTitle} description={service.metaDescription} locale={locale} image={ogImagePath(locale, `services-${service.slug}`)} schema={schema}>
+  <PageHeader
+    crumbs={[
+      { label: pages.crumbs.home, href: homePath(locale) },
+      { label: pages.crumbs.services, href: pathFor(locale, '/services') },
+    ]}
+    title={service.h1}
+    highlight={service.highlight}
+    lead={service.lead}
+  >
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track={`cta_service_${service.slug}`} class="btn-primary">
+        {pages.bookCall}
+        <Icon name="arrow-right" size={18} />
+      </a>
+      <a href="#proof" class="btn-ghost">{copy.seeProof}</a>
+    </div>
+  </PageHeader>
+
+  <section class="section border-t border-line" aria-labelledby="problem-title">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+      <h2 id="problem-title" class="h-section reveal">{service.problemTitle}</h2>
+      <div class="space-y-5 text-lg leading-relaxed text-cream-dim">
+        {service.problem.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line" aria-labelledby="builds-title">
+    <div class="wrap">
+      <h2 id="builds-title" class="h-section reveal">{service.buildsTitle}</h2>
+      <ul class="mt-14 grid gap-x-12 border-t border-line md:grid-cols-2">
+        {
+          service.builds.map((build) => (
+            <li class="reveal border-b border-line py-8">
+              <h3 class="flex items-start gap-3 text-xl font-semibold text-cream">
+                <Icon name="check" size={20} class="mt-1 shrink-0 text-sage" />
+                {build.name}
+              </h3>
+              <p class="mt-3 pl-8 leading-relaxed text-cream-dim">{build.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="proof" class="section border-t border-line" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title" class="h-section reveal">{copy.proofTitle}</h2>
+      <div class="mt-14 grid gap-6 lg:grid-cols-2">
+        {
+          service.proof.map((item) => (
+            <article class="card reveal flex flex-col">
+              <h3 class="h-title">{item.title}</h3>
+              <p class="mt-4 leading-relaxed text-cream-dim">{item.body}</p>
+              <a href={pathFor(locale, item.href)} class="link mt-auto pt-7 text-sm">
+                {item.label}
+                <span aria-hidden="true"> →</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-12 text-sm text-sand">{copy.worksWith}</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {service.worksWith.map((tool) => <li class="rounded-sm border border-line px-3 py-1.5 font-mono text-xs text-cream-dim">{tool}</li>)}
+      </ul>
+      <MidCta label={copy.talk} note={home.work.ctaNote} track={`cta_service_proof_${service.slug}`} />
+    </div>
+  </section>
+
+  <Process copy={home.process} />
+  <FAQ title={copy.faqTitle} items={service.faqs} lead={home.faq.lead} leadLink={home.faq.leadLink} leadHref={pathFor(locale, '/#contact')} />
+  <LatestPosts title={copy.readMore} all={home.posts.all} slugs={service.related} locale={locale} />
+  <CloseBand title={home.close.title} body={home.close.body} cta={home.close.cta} />
+</Base>

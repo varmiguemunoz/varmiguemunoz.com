@@ -1,0 +1,176 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Code from '@/components/mdx/Code.astro';
+import Icon from '@/components/shared/Icon.astro';
+import Base from '@/layouts/Base.astro';
+import { pagesCopyFor } from '@/data/pages';
+import { findService } from '@/data/services';
+import { CAL_LINK, PERSON, absoluteUrl, ogImagePath } from '@/data/site';
+import { blogPath, categoryLabel, formatDate, isoDate, postPath, serviceSlugForPost, type Post } from '@/lib/blog';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  post: Post;
+  newer: Post | null;
+  older: Post | null;
+  locale: Locale;
+}
+
+const TITLE_SUFFIX = ' | Miguel Muñoz';
+const MAX_TITLE_LENGTH = 60;
+
+const { post, newer, older, locale } = Astro.props;
+const { Content } = await post.render();
+const { title, description, pubDate, updatedDate, category, readtime, tags } = post.data;
+const pages = pagesCopyFor(locale);
+const copy = pages.blog;
+const url = absoluteUrl(postPath(locale, post.slug));
+const service = findService(serviceSlugForPost(post), locale);
+const postImage = ogImagePath(locale, `blog/${post.slug}`);
+const ogImage = existsSync(join(process.cwd(), 'public', postImage)) ? postImage : ogImagePath(locale, 'blog');
+const pageTitle = title.length + TITLE_SUFFIX.length > MAX_TITLE_LENGTH ? title : `${title}${TITLE_SUFFIX}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl(ogImage),
+    datePublished: isoDate(pubDate),
+    dateModified: isoDate(updatedDate ?? pubDate),
+    keywords: tags?.join(', '),
+    inLanguage: locale,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+  },
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.blog, path: blogPath(locale) },
+    { name: title, path: postPath(locale, post.slug) },
+  ]),
+];
+---
+
+<Base
+  title={pageTitle}
+  description={description}
+  locale={locale}
+  image={ogImage}
+  imageAlt={title}
+  ogType="article"
+  publishedTime={isoDate(pubDate)}
+  modifiedTime={isoDate(updatedDate ?? pubDate)}
+  schema={schema}
+>
+  <article>
+    <header class="wrap pb-12 pt-12 md:pb-16 md:pt-20">
+      <div class="mx-auto max-w-read">
+        <nav aria-label={copy.breadcrumb} class="text-sm text-sand">
+          <a href={blogPath(locale)} class="text-cream-dim underline decoration-cream/30 hover:decoration-orange">Blog</a>
+          <span class="mx-2" aria-hidden="true">/</span>
+          <span>{categoryLabel(category, locale)}</span>
+        </nav>
+        <h1 class="mt-8 text-balance font-mono text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.08] tracking-[-0.02em]">{title}</h1>
+        <p class="mt-6 text-lg leading-relaxed text-cream-dim md:text-xl">{description}</p>
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-sm text-sand">
+          <a href={pathFor(locale, '/about')} class="flex items-center gap-3">
+            <img src={PERSON.avatar} alt="" width="36" height="36" class="h-9 w-9 rounded-full object-cover" />
+            <span class="font-semibold text-cream">{PERSON.name}</span>
+          </a>
+          <time datetime={isoDate(pubDate)} class="font-mono">{formatDate(pubDate, locale)}</time>
+          {
+            updatedDate && (
+              <span>
+                {copy.updated}{' '}
+                <time datetime={isoDate(updatedDate)} class="font-mono">
+                  {formatDate(updatedDate, locale)}
+                </time>
+              </span>
+            )
+          }
+          {readtime && <span>{readtime}</span>}
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="prose-read mx-auto max-w-read">
+        <Content components={{ pre: Code }} />
+      </div>
+    </div>
+  </article>
+
+  {
+    service && (
+      <aside class="wrap mt-20" aria-labelledby="offer-title">
+        <div class="mx-auto max-w-read overflow-hidden rounded-lg bg-charcoal-raised">
+          <div class="h-[3px] bg-orange" />
+          <div class="p-8 md:p-10">
+            <p id="offer-title" class="h-title">
+              {copy.offerTitle}
+            </p>
+            <p class="mt-4 leading-relaxed text-cream-dim">{copy.offerBody}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_blog_offer" class="btn-primary">
+                {pages.bookCall}
+                <Icon name="arrow-right" size={18} />
+              </a>
+              <a href={pathFor(locale, `/services/${service.slug}`)} class="btn-ghost">
+                {service.shortName}
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    )
+  }
+
+  <aside class="wrap mt-16" aria-label={copy.authorLabel}>
+    <div class="mx-auto flex max-w-read flex-col gap-6 border-y border-line py-10 sm:flex-row sm:items-start">
+      <img src={PERSON.avatar} alt="" width="64" height="64" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" />
+      <div>
+        <p class="text-lg font-semibold text-cream">{copy.writtenBy} {PERSON.name}</p>
+        <p class="mt-2 leading-relaxed text-cream-dim">{copy.authorBio}</p>
+        <a href={pathFor(locale, '/about')} class="link mt-4 inline-block text-sm">
+          {copy.moreAboutMe} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  {
+    (newer || older) && (
+      <nav class="wrap mb-24 mt-12 md:mb-[7.5rem]" aria-label={copy.morePosts}>
+        <div class="mx-auto grid max-w-read gap-8 sm:grid-cols-2">
+          {older ? (
+            <a href={postPath(locale, older.slug)} class="group">
+              <span class="text-sm text-sand">
+                <span aria-hidden="true">←</span> {copy.older}
+              </span>
+              <span class="mt-2 block text-lg font-semibold leading-snug text-cream decoration-orange decoration-2 underline-offset-[0.2em] group-hover:underline">
+                {older.data.title}
+              </span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <a href={postPath(locale, newer.slug)} class="group sm:text-right">
+              <span class="text-sm text-sand">
+                {copy.newer} <span aria-hidden="true">→</span>
+              </span>
+              <span class="mt-2 block text-lg font-semibold leading-snug text-cream decoration-orange decoration-2 underline-offset-[0.2em] group-hover:underline">
+                {newer.data.title}
+              </span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )
+  }
+</Base>

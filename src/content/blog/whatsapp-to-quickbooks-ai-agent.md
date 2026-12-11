@@ -7,6 +7,7 @@ tags: ['whatsapp', 'quickbooks', 'ai agents', 'bookkeeping automation', 'google 
 authors: ['varmiguemunoz']
 readtime: '6 min read'
 draft: false
+service: 'ai-automation'
 ---
 
 A construction and real estate company was running its books the way most growing companies do: by hand. Receipts arrived as photos, invoices arrived as PDFs, and someone typed every line into QuickBooks and then again into Google Sheets so the owners could see the budget.
@@ -103,6 +104,6 @@ Build a custom system like this when:
 
 If you are one person logging a handful of receipts, a receipt app is cheaper and good enough. If your finance team is spending its week typing, this kind of system pays for itself quickly.
 
-You can see this build next to the other systems I run in production on the [homepage](/#case-finance), and if WhatsApp agents are your main interest, I wrote about [the architecture behind a WhatsApp AI platform handling 1,000+ conversations a day](/blog/whatsapp-ai-agents-production-architecture).
+You can see this build next to the other systems I run in production on the [homepage](/#work), and if WhatsApp agents are your main interest, I wrote about [the architecture behind a WhatsApp AI platform handling 1,000+ conversations a day](/blog/whatsapp-ai-agents-production-architecture).
 
 If your team is still typing receipts into QuickBooks, [send me two lines about your setup](/#contact) and I will tell you honestly whether automating it is worth it.

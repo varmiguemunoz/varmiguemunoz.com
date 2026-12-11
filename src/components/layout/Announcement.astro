@@ -1,0 +1,22 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  text: string;
+  link: { label: string; href: string };
+  locale: Locale;
+}
+
+const { text, link, locale } = Astro.props;
+---
+
+<div class="bg-orange text-charcoal">
+  <p class="wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2.5 text-center text-sm font-semibold">
+    <span>{text}</span>
+    <a href={pathFor(locale, link.href)} data-track="announcement" class="inline-flex items-center gap-1.5 underline decoration-charcoal/40 underline-offset-[0.2em] hover:decoration-charcoal">
+      {link.label}
+      <Icon name="arrow-right" size={14} />
+    </a>
+  </p>
+</div>

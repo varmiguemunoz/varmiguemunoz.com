@@ -1,0 +1,18 @@
+---
+import BlogPostPage from '@/components/pages/BlogPostPage.astro';
+import { postsFor, type Post } from '@/lib/blog';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const posts = await postsFor('es');
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: { post, newer: posts[index - 1] ?? null, older: posts[index + 1] ?? null },
+  }));
+}
+
+const { post, newer, older } = Astro.props as { post: Post; newer: Post | null; older: Post | null };
+---
+
+<BlogPostPage post={post} newer={newer} older={older} locale="es" />

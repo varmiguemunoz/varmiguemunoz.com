@@ -1,0 +1,41 @@
+# Miguel Angel Muñoz
+
+> AI Integration Engineer. Builds LLM agents, RAG, automations and MCP servers that run in production inside the CRM, WhatsApp, accounting and internal tools companies already use. Works in English and Spanish. Every project starts with a free discovery call.
+
+## Services
+
+- [AI automation](https://www.varmiguemunoz.com/services/ai-automation): data entry from WhatsApp and email, reconciliations, reports and lead routing on real company data
+- [AI agent development](https://www.varmiguemunoz.com/services/ai-agent-development): LLM agents with tool use, RAG over company data and Go or Node.js backends
+- [WhatsApp AI agents](https://www.varmiguemunoz.com/services/whatsapp-ai-agents): agents that answer, qualify leads, book appointments and hand off to a person
+- [MCP server development](https://www.varmiguemunoz.com/services/mcp-server-development): MCP servers so Claude, ChatGPT and other assistants can act inside a product
+
+## Proof
+
+- AI finance assistant on WhatsApp: 80% less manual finance work, 35+ hours saved per week
+- WhatsApp AI platform for sales and support: 1,000+ conversations a day in production
+- AI lead sourcing pipeline with ZoomInfo, Claude and Pipedrive: 40+ hours saved per week
+
+## Open source
+
+- [HágaleCRM](https://www.varmiguemunoz.com/open-source/hagalecrm): free, MIT licensed CRM for agencies and teams that work leads. Code: https://github.com/varmiguemunoz/hagalecrm
+- [Sprintos](https://www.varmiguemunoz.com/open-source/sprintos): tasks and notes with an MCP server. Code: https://github.com/varmiguemunoz/sprintos
+
+## Companies
+
+- [AliMunozAdvisory](https://www.alimunozadvisory.com): renter leads for US rental owners and AI consulting
+- [Pintoso](https://www.pintosostudio.com): AI short videos and websites for businesses in Colombia
+- [Bloomify](https://www.bloomify.tech): WhatsApp AI agent for businesses in Colombia
+
+## Writing
+
+- [How I build WhatsApp AI agents that work in production](https://www.varmiguemunoz.com/blog/whatsapp-ai-agents-production-architecture)
+- [WhatsApp to QuickBooks with an AI agent](https://www.varmiguemunoz.com/blog/whatsapp-to-quickbooks-ai-agent)
+- [RAG over company data: what works in production](https://www.varmiguemunoz.com/blog/rag-over-company-data-production)
+- [Building an MCP server so Claude can run my business](https://www.varmiguemunoz.com/blog/mcp-server-claude-runs-my-business)
+- [All posts](https://www.varmiguemunoz.com/blog)
+- [Spanish version of the site](https://www.varmiguemunoz.com/es)
+
+## Contact
+
+- Book a free discovery call: https://calendar.app.google/xEg68kiB9HdDzMvv7
+- Email: varmiguemunoz@gmail.com

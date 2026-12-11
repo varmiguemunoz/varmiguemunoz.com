@@ -1,15 +1,18 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
-import config from '@config/config.json';
+import { DEFAULT_DESCRIPTION } from '@/data/site';
+import { publishedPosts } from '@/lib/blog';
 
 export async function GET(context) {
-  const posts = await getCollection('blog');
+  const posts = publishedPosts(await getCollection('blog'));
   return rss({
     title: 'Notes from production | Miguel Muñoz',
-    description: config.site.description,
+    description: DEFAULT_DESCRIPTION,
     site: context.site,
     items: posts.map((post) => ({
-      ...post.data,
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: post.data.pubDate,
       link: `/blog/${post.slug}`,
     })),
   });

@@ -1,0 +1,53 @@
+---
+import Announcement from '@/components/layout/Announcement.astro';
+import About from '@/components/home/About.astro';
+import CloseBand from '@/components/home/CloseBand.astro';
+import Companies from '@/components/home/Companies.astro';
+import Contact from '@/components/home/Contact.astro';
+import FAQ from '@/components/home/FAQ.astro';
+import Guarantee from '@/components/home/Guarantee.astro';
+import Hero from '@/components/home/Hero.astro';
+import LatestPosts from '@/components/home/LatestPosts.astro';
+import OpenSource from '@/components/home/OpenSource.astro';
+import Process from '@/components/home/Process.astro';
+import Results from '@/components/home/Results.astro';
+import Scope from '@/components/home/Scope.astro';
+import Testimonials from '@/components/home/Testimonials.astro';
+import TwoQuestions from '@/components/home/TwoQuestions.astro';
+import Base from '@/layouts/Base.astro';
+import { casesFor } from '@/data/cases';
+import { companiesFor } from '@/data/companies';
+import { homeCopyFor } from '@/data/home';
+import { openSourceFor } from '@/data/openSource';
+import { pagesCopyFor } from '@/data/pages';
+import { ogImagePath } from '@/data/site';
+import type { Locale } from '@/lib/i18n';
+import { faqPage } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const ogImage = ogImagePath(locale, 'home');
+---
+
+<Base title={copy.meta.title} description={copy.meta.description} locale={locale} image={ogImage} schema={[faqPage(copy.faq.items)]}>
+  <Announcement slot="top" text={copy.announcement.text} link={copy.announcement.link} locale={locale} />
+  <Hero copy={copy.hero} console={copy.console} />
+  <Results copy={copy.work} cases={casesFor(locale)} locale={locale} />
+  <Testimonials copy={copy.testimonials} />
+  <Process copy={copy.process} />
+  <Companies title={copy.companies.title} lead={copy.companies.lead} companies={companiesFor(locale)} more={copy.companies.more} locale={locale} />
+  <OpenSource copy={copy.openSource} projects={openSourceFor(locale)} locale={locale} />
+  <Scope copy={copy.scope} />
+  <TwoQuestions copy={copy.questions} />
+  <Guarantee copy={copy.guarantee} />
+  <About copy={copy.about} locale={locale} closeLabel={pages.closeLabel} />
+  <LatestPosts title={copy.posts.title} all={copy.posts.all} locale={locale} />
+  <FAQ title={copy.faq.title} lead={copy.faq.lead} leadLink={copy.faq.leadLink} items={copy.faq.items} />
+  <Contact copy={copy.contact} locale={locale} />
+  <CloseBand title={copy.close.title} body={copy.close.body} cta={copy.close.cta} />
+</Base>

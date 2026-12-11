@@ -1,6 +1,6 @@
 ---
 title: 'Why I Switched From Node.js to Go for High-Load Backends'
-description: 'After hitting the wall with Node.js at 8K concurrent connections, I migrated a critical service to Go. Here is what changed, what stayed the same, and what I learned building Go microservices for production workloads.'
+description: 'I hit a wall with Node.js at 8K concurrent connections and moved a critical service to Go. What changed, what stayed the same and what I learned.'
 pubDate: 2025-05-08
 image: 'https://res.cloudinary.com/dy7kvvzgj/image/upload/v1753346476/becs06b6vgw2hnpio6rv_tboj6y.webp'
 readtime: '10 min read'
@@ -8,6 +8,7 @@ category: 'dev-tips'
 tags: ['golang', 'backend', 'performance', 'microservices']
 authors: ['varmiguemunoz']
 draft: false
+service: 'ai-agent-development'
 ---
 
 ## The Event Loop Is Not Infinite

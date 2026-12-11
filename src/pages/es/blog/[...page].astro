@@ -1,0 +1,14 @@
+---
+import BlogIndexPage from '@/components/pages/BlogIndexPage.astro';
+import { postsFor } from '@/lib/blog';
+
+export const prerender = true;
+
+export async function getStaticPaths({ paginate }: { paginate: Function }) {
+  return paginate(await postsFor('es'), { pageSize: 12 });
+}
+
+const { page } = Astro.props as { page: any };
+---
+
+<BlogIndexPage page={page} locale="es" />

@@ -1,0 +1,49 @@
+---
+import { formatDate, isoDate, localizedSlug, postPath, postsFor } from '@/lib/blog';
+import { pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  title: string;
+  all: { label: string; href: string };
+  locale: Locale;
+  limit?: number;
+  slugs?: string[];
+}
+
+const { title, all, locale, limit = 3, slugs } = Astro.props;
+const posts = await postsFor(locale);
+const wanted = slugs?.map((slug) => localizedSlug(slug, locale));
+const picked = wanted ? posts.filter((post) => wanted.includes(post.slug)) : posts.slice(0, limit);
+---
+
+<section class="section border-t border-line" aria-labelledby="posts-title">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="posts-title" class="h-section reveal">{title}</h2>
+      <a href={pathFor(locale, all.href)} class="link text-sm">
+        {all.label}
+        <span aria-hidden="true"> →</span>
+      </a>
+    </div>
+
+    <ol class="mt-12 border-t border-line">
+      {
+        picked.map((post) => (
+          <li class="border-b border-line">
+            <a href={postPath(locale, post.slug)} class="group grid gap-3 py-7 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10">
+              <time datetime={isoDate(post.data.pubDate)} class="pt-1 font-mono text-sm text-sand">
+                {formatDate(post.data.pubDate, locale)}
+              </time>
+              <span>
+                <span class="block text-xl font-semibold leading-snug text-cream decoration-orange decoration-2 underline-offset-[0.2em] group-hover:underline md:text-2xl">
+                  {post.data.title}
+                </span>
+                <span class="mt-2 line-clamp-2 block max-w-[70ch] leading-relaxed text-cream-dim">{post.data.description}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

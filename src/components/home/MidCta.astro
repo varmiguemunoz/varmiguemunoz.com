@@ -1,0 +1,20 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { CAL_LINK } from '@/data/site';
+
+interface Props {
+  label: string;
+  note: string;
+  track: string;
+}
+
+const { label, note, track } = Astro.props;
+---
+
+<div class="reveal mt-14 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+  <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track={track} class="btn-primary">
+    {label}
+    <Icon name="arrow-right" size={18} />
+  </a>
+  <span class="text-sm text-sand">{note}</span>
+</div>

@@ -1,27 +1,23 @@
 ---
-import CopyIcon from '@icons/CopyIcon.astro';
-import CheckIcon from '@icons/CheckIcon.astro';
+import Icon from '@/components/shared/Icon.astro';
 ---
 
-<pre class="ops-code relative"><button type="button" aria-label="Copy code" class="copy-button absolute right-3 top-3 z-20 grid h-8 w-8 place-items-center rounded-md text-ops-mist transition-colors hover:text-ops-paper"><CopyIcon /></button><span class="check-span pointer-events-none absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center text-ops-live opacity-0 transition-opacity"><CheckIcon /></span><slot /></pre>
+<pre class="code-block relative"><button type="button" aria-label="Copy code" data-copy class="absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-sm text-sand transition-colors hover:text-cream"><span data-copy-idle><Icon name="copy" size={18} /></span><span data-copy-done hidden class="text-sage"><Icon name="check" size={18} /></span></button><slot /></pre>
 
 <script>
-  function initCopy() {
-    document.querySelectorAll<HTMLPreElement>('pre.ops-code').forEach((code) => {
-      if (code.dataset.bound) return;
-      code.dataset.bound = 'true';
-      const button = code.querySelector<HTMLButtonElement>('.copy-button');
-      const check = code.querySelector('.check-span');
-      button?.addEventListener('click', () => {
-        navigator.clipboard.writeText(code.textContent?.trim() || '');
-        check?.classList.remove('opacity-0');
-        button.classList.add('opacity-0');
-        setTimeout(() => {
-          check?.classList.add('opacity-0');
-          button.classList.remove('opacity-0');
-        }, 2000);
-      });
+  document.querySelectorAll<HTMLPreElement>('pre.code-block').forEach((block) => {
+    const button = block.querySelector<HTMLButtonElement>('[data-copy]');
+    const idle = block.querySelector<HTMLElement>('[data-copy-idle]');
+    const done = block.querySelector<HTMLElement>('[data-copy-done]');
+    button?.addEventListener('click', () => {
+      navigator.clipboard.writeText(block.textContent?.trim() ?? '');
+      if (!idle || !done) return;
+      idle.hidden = true;
+      done.hidden = false;
+      window.setTimeout(() => {
+        idle.hidden = false;
+        done.hidden = true;
+      }, 2000);
     });
-  }
-  document.addEventListener('astro:page-load', initCopy);
+  });
 </script>

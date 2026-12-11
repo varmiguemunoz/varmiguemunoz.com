@@ -1,0 +1,35 @@
+---
+interface Props {
+  crumbs?: { label: string; href: string }[];
+  title: string;
+  highlight?: string;
+  lead?: string;
+}
+
+const { crumbs = [], title, highlight, lead } = Astro.props;
+---
+
+<header class="wrap pb-16 pt-12 md:pb-20 md:pt-20">
+  {
+    crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="text-sm text-sand">
+        <ol class="flex flex-wrap items-center gap-2">
+          {crumbs.map((crumb) => (
+            <li class="flex items-center gap-2">
+              <a href={crumb.href} class="text-cream-dim underline decoration-cream/30 hover:decoration-orange">
+                {crumb.label}
+              </a>
+              <span aria-hidden="true">/</span>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+  <h1 class="h-display mt-8 max-w-4xl">
+    {title}
+    {highlight && <span class="hl">{highlight}</span>}
+  </h1>
+  {lead && <p class="lead mt-7">{lead}</p>}
+  <slot />
+</header>

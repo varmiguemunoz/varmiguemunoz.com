@@ -1,0 +1,153 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { CAL_LINK } from '@/data/site';
+import { counterpartPath, homePath, pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const labels = {
+  en: {
+    links: [
+      { label: 'Services', href: '/services' },
+      { label: 'Work', href: '/#work' },
+      { label: 'Companies', href: '/companies' },
+      { label: 'Open source', href: '/open-source' },
+      { label: 'Blog', href: '/blog' },
+    ],
+    cta: 'Book a free call',
+    menu: 'Menu',
+    close: 'Close',
+    switchLabel: 'Leer en español',
+    switchShort: 'ES',
+  },
+  es: {
+    links: [
+      { label: 'Servicios', href: '/services' },
+      { label: 'Trabajo', href: '/#work' },
+      { label: 'Empresas', href: '/companies' },
+      { label: 'Código abierto', href: '/open-source' },
+      { label: 'Blog', href: '/blog' },
+    ],
+    cta: 'Llamada gratis',
+    menu: 'Menú',
+    close: 'Cerrar',
+    switchLabel: 'Read in English',
+    switchShort: 'EN',
+  },
+}[locale];
+
+const links = labels.links.map((link) => ({ ...link, href: pathFor(locale, link.href) }));
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const switchHref = counterpartPath(path, locale);
+const isCurrent = (href: string) => href !== homePath(locale) && !href.includes('#') && path.startsWith(href);
+---
+
+<header data-nav class="sticky top-0 z-50 border-b border-line/0 bg-charcoal/90 backdrop-blur-md transition-colors duration-300 data-[scrolled=true]:border-line/100">
+  <nav class="wrap flex h-[72px] items-center justify-between gap-6" aria-label={locale === 'en' ? 'Main' : 'Principal'}>
+    <a href={homePath(locale)} class="flex shrink-0 items-center gap-3 text-cream">
+      <img src="/logo.webp" alt="" width="28" height="32" class="h-8 w-auto" />
+      <span class="font-mono text-lg tracking-[-0.01em]">varmiguemunoz</span>
+    </a>
+
+    <ul class="hidden items-center gap-7 lg:flex">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+              class="text-[0.9375rem] font-medium text-cream-dim underline decoration-transparent underline-offset-[0.5em] transition-colors duration-300 hover:text-cream hover:decoration-orange aria-[current=page]:text-cream aria-[current=page]:decoration-orange"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      {
+        switchHref && (
+          <a
+            href={switchHref}
+            hreflang={locale === 'en' ? 'es' : 'en'}
+            aria-label={labels.switchLabel}
+            class="hidden h-11 items-center rounded-md px-3 font-mono text-sm text-cream-dim transition-colors hover:text-cream sm:inline-flex"
+          >
+            {labels.switchShort}
+          </a>
+        )
+      }
+      <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_nav" class="btn-primary hidden min-h-[44px] px-4 text-sm sm:inline-flex">
+        {labels.cta}
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <button
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex h-11 items-center rounded-md border border-line px-4 text-sm font-semibold text-cream lg:hidden"
+      >
+        <span data-nav-label data-open-label={labels.close} data-closed-label={labels.menu}>{labels.menu}</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" data-nav-menu hidden class="border-t border-line bg-charcoal lg:hidden">
+    <ul class="wrap flex flex-col py-4">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="block border-b border-line/60 py-4 font-mono text-2xl text-cream">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      {
+        switchHref && (
+          <li>
+            <a href={switchHref} hreflang={locale === 'en' ? 'es' : 'en'} class="block border-b border-line/60 py-4 text-base text-cream-dim">
+              {labels.switchLabel}
+            </a>
+          </li>
+        )
+      }
+      <li class="pt-6">
+        <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_nav_mobile" class="btn-primary w-full">
+          {labels.cta}
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = nav?.querySelector<HTMLElement>('[data-nav-menu]');
+  const label = nav?.querySelector<HTMLElement>('[data-nav-label]');
+
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu || !label) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    label.textContent = open ? label.dataset.openLabel ?? '' : label.dataset.closedLabel ?? '';
+  };
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  const markScrolled = () => nav?.setAttribute('data-scrolled', String(window.scrollY > 8));
+  markScrolled();
+  window.addEventListener('scroll', markScrolled, { passive: true });
+</script>

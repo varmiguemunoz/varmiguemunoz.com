@@ -1,0 +1,37 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import type { HomeCopy } from '@/data/home';
+
+interface Props {
+  copy: HomeCopy['questions'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section border-t border-line" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 id="questions-title" class="h-section reveal max-w-3xl">{copy.title}</h2>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      {
+        copy.items.map((item, i) => (
+          <div class="card reveal">
+            <div class="flex items-center gap-4">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange font-mono text-lg text-charcoal">{i + 1}</span>
+              <h3 class="h-title">{item.q}</h3>
+            </div>
+            <ul class="mt-7 space-y-4">
+              {item.points.map((point) => (
+                <li class="flex items-start gap-3 leading-relaxed text-cream-dim">
+                  <Icon name="check" size={18} class="mt-1 shrink-0 text-sage" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

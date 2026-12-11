@@ -1,0 +1,56 @@
+---
+import MidCta from '@/components/home/MidCta.astro';
+import Icon from '@/components/shared/Icon.astro';
+import type { FlagshipCase } from '@/data/cases';
+import type { HomeCopy } from '@/data/home';
+import { pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  copy: HomeCopy['work'];
+  cases: FlagshipCase[];
+  locale: Locale;
+}
+
+const { copy, cases, locale } = Astro.props;
+---
+
+<section id="work" class="section border-t border-line" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+      <h2 id="work-title" class="h-section reveal">{copy.title}</h2>
+      <p class="lead lg:justify-self-end">{copy.lead}</p>
+    </div>
+
+    <ol class="mt-16 border-t border-line">
+      {
+        cases.map((item) => (
+          <li class="reveal grid gap-8 border-b border-line py-10 md:py-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)_auto] lg:gap-14">
+            <div>
+              <p class="font-mono text-[clamp(3.25rem,7vw,5.25rem)] leading-none tracking-[-0.04em] text-cream">{item.value}</p>
+              <p class="mt-3 max-w-[22ch] text-cream-dim">{item.label}</p>
+            </div>
+            <div>
+              <h3 class="h-title">{item.name}</h3>
+              <p class="mt-4 max-w-[60ch] leading-relaxed text-cream-dim">{item.summary}</p>
+              <p class="mt-4 flex items-center gap-2 text-sm font-semibold text-sage">
+                <Icon name="check" size={16} />
+                {item.secondary}
+              </p>
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {item.stack.map((tool) => (
+                  <li class="rounded-sm border border-line px-2.5 py-1 font-mono text-xs text-sand">{tool}</li>
+                ))}
+              </ul>
+            </div>
+            <a href={pathFor(locale, item.post)} class="link self-start whitespace-nowrap text-sm">
+              {copy.readMore}
+              <span aria-hidden="true"> →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <MidCta label={copy.cta} note={copy.ctaNote} track="cta_work" />
+  </div>
+</section>

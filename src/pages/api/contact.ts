@@ -28,6 +28,7 @@ export const POST: APIRoute = async ({ request }) => {
   const name = String(payload.name ?? '').trim();
   const email = String(payload.email ?? '').trim();
   const message = String(payload.message ?? '').trim();
+  const locale = payload.locale === 'es' ? 'es' : 'en';
 
   if (!name || name.length > LIMITS.name)
     return json(422, { field: 'name', error: 'Add your name so I know who to reply to.' });
@@ -43,7 +44,7 @@ export const POST: APIRoute = async ({ request }) => {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${config.leads_hub.leadsHubToken}`,
       },
-      body: JSON.stringify({ email, name, tags: ['website'], fields: { message } }),
+      body: JSON.stringify({ email, name, tags: ['website', locale], fields: { message } }),
     });
 
     if (!res.ok) {
@@ -56,7 +57,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   try {
-    const sent = await sendLeadConfirmationEmail({ to: email, name, message });
+    const sent = await sendLeadConfirmationEmail({ to: email, name, message, locale });
     if (!sent) console.error('[contact] welcome email not sent to', email);
   } catch (err) {
     console.error('[contact] welcome email error', err);

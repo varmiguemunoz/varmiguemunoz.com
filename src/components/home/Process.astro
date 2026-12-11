@@ -1,0 +1,30 @@
+---
+import type { HomeCopy } from '@/data/home';
+
+interface Props {
+  copy: HomeCopy['process'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section id="process" class="bg-cream text-charcoal" aria-labelledby="process-title">
+  <div class="wrap section">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+      <h2 id="process-title" class="h-section reveal">{copy.title}</h2>
+      <p class="max-w-[46ch] text-lg leading-relaxed text-charcoal/75 lg:justify-self-end">{copy.lead}</p>
+    </div>
+
+    <ol class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+      {
+        copy.steps.map((step) => (
+          <li class="reveal border-t-2 border-charcoal pt-6">
+            <p class="font-mono text-sm text-orange-ink">{step.when}</p>
+            <h3 class="h-title mt-3">{step.title}</h3>
+            <p class="mt-4 max-w-[34ch] leading-relaxed text-charcoal/75">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

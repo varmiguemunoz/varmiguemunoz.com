@@ -1,0 +1,118 @@
+---
+import { companiesFor } from '@/data/companies';
+import { openSourceFor } from '@/data/openSource';
+import { servicesFor } from '@/data/services';
+import { PERSON, SOCIAL, withUtm } from '@/data/site';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+
+const titles = {
+  en: { services: 'Services', companies: 'Companies', openSource: 'Open source', site: 'Site', line: 'AI agents that work inside the systems you already run.' },
+  es: { services: 'Servicios', companies: 'Empresas', openSource: 'Código abierto', site: 'Sitio', line: 'Agentes de IA que trabajan dentro de los sistemas que ya usas.' },
+}[locale];
+
+const siteLinks = [
+  { label: 'Blog', href: pathFor(locale, '/blog') },
+  { label: locale === 'en' ? 'Projects' : 'Proyectos', href: pathFor(locale, '/projects') },
+  { label: locale === 'en' ? 'About' : 'Sobre mí', href: pathFor(locale, '/about') },
+  { label: 'RSS', href: '/rss.xml' },
+  { label: locale === 'en' ? 'Privacy' : 'Privacidad', href: pathFor(locale, '/privacy-policy') },
+  { label: locale === 'en' ? 'Terms' : 'Términos', href: pathFor(locale, '/terms-and-conditions') },
+];
+---
+
+<footer class="border-t border-line bg-charcoal pb-28 pt-16 md:pb-32">
+  <div class="wrap grid gap-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+    <div>
+      <a href={homePath(locale)} class="flex items-center gap-3 text-cream">
+        <img src="/logo.webp" alt="" width="28" height="32" class="h-8 w-auto" loading="lazy" />
+        <span class="font-mono text-lg">varmiguemunoz</span>
+      </a>
+      <p class="mt-4 max-w-[30ch] text-sm leading-relaxed text-sand">{titles.line}</p>
+      <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {
+          SOCIAL.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer me" class="text-cream-dim transition-colors hover:text-cream">
+                {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav aria-label={titles.services}>
+      <p class="mark text-sand">{titles.services}</p>
+      <ul class="mt-4 space-y-3 text-sm">
+        {
+          servicesFor(locale).map((s) => (
+            <li>
+              <a href={pathFor(locale, `/services/${s.slug}`)} class="text-cream-dim transition-colors hover:text-cream">
+                {s.shortName}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label={titles.companies}>
+      <p class="mark text-sand">{titles.companies}</p>
+      <ul class="mt-4 space-y-3 text-sm">
+        {
+          companiesFor(locale).map((c) => (
+            <li>
+              <a href={withUtm(c.url, 'footer')} target="_blank" rel="noopener" class="text-cream-dim transition-colors hover:text-cream">
+                {c.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label={titles.openSource}>
+      <p class="mark text-sand">{titles.openSource}</p>
+      <ul class="mt-4 space-y-3 text-sm">
+        {
+          openSourceFor(locale).map((p) => (
+            <li>
+              <a href={pathFor(locale, `/open-source/${p.slug}`)} class="text-cream-dim transition-colors hover:text-cream">
+                {p.name}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="https://github.com/varmiguemunoz" target="_blank" rel="noopener noreferrer" class="text-cream-dim transition-colors hover:text-cream">GitHub</a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-label={titles.site}>
+      <p class="mark text-sand">{titles.site}</p>
+      <ul class="mt-4 space-y-3 text-sm">
+        {
+          siteLinks.map((l) => (
+            <li>
+              <a href={l.href} class="text-cream-dim transition-colors hover:text-cream">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap mt-14 border-t border-line pt-6">
+    <p class="text-xs text-sand">© {year} {PERSON.name}. {PERSON.company}.</p>
+  </div>
+</footer>

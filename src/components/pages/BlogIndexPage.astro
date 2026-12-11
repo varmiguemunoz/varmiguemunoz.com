@@ -1,0 +1,135 @@
+---
+import Base from '@/layouts/Base.astro';
+import { pagesCopyFor } from '@/data/pages';
+import { absoluteUrl, ogImagePath } from '@/data/site';
+import { blogPath, categoryLabel, formatDate, isoDate, postPath, type Post } from '@/lib/blog';
+import { homePath, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+  page: {
+    data: Post[];
+    currentPage: number;
+    url: { prev?: string; next?: string };
+  };
+}
+
+const { locale, page } = Astro.props;
+const pages = pagesCopyFor(locale);
+const copy = pages.blog;
+const posts = page.data;
+const isFirst = page.currentPage === 1;
+const [lead, ...rest] = isFirst ? posts : [null, ...posts];
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.blog, path: blogPath(locale) },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${copy.title} ${copy.highlight}`,
+    url: absoluteUrl(blogPath(locale)),
+    inLanguage: locale,
+    author: { '@id': PERSON_ID },
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      url: absoluteUrl(postPath(locale, post.slug)),
+      datePublished: isoDate(post.data.pubDate),
+    })),
+  },
+];
+---
+
+<Base
+  title={isFirst ? copy.metaTitle : copy.pageTitle(page.currentPage)}
+  description={copy.metaDescription}
+  locale={locale}
+  image={ogImagePath(locale, 'blog')}
+  schema={schema}
+  noindex={!isFirst}
+>
+  <header class="wrap pb-14 pt-12 md:pb-20 md:pt-20">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+      <h1 class="h-display">{copy.title} <span class="hl">{copy.highlight}</span></h1>
+      <p class="lead lg:justify-self-end">{copy.lead}</p>
+    </div>
+  </header>
+
+  <div class="wrap pb-24 md:pb-[7.5rem]">
+    {
+      lead && (
+        <a
+          href={postPath(locale, lead.slug)}
+          class="group grid gap-6 border-t-2 border-orange py-10 md:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16"
+        >
+          <h2 class="text-balance font-mono text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.1] text-cream decoration-orange decoration-2 underline-offset-[0.18em] group-hover:underline">
+            {lead.data.title}
+          </h2>
+          <div class="flex flex-col justify-between gap-6">
+            <p class="text-lg leading-relaxed text-cream-dim">{lead.data.description}</p>
+            <p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-sand">
+              <time datetime={isoDate(lead.data.pubDate)} class="font-mono">
+                {formatDate(lead.data.pubDate, locale)}
+              </time>
+              <span>{categoryLabel(lead.data.category, locale)}</span>
+              {lead.data.readtime && <span>{lead.data.readtime}</span>}
+              <span class="ml-auto font-semibold text-cream" aria-hidden="true">
+                {copy.read}
+              </span>
+            </p>
+          </div>
+        </a>
+      )
+    }
+
+    <ol class="border-t border-line">
+      {
+        rest.map(
+          (post) =>
+            post && (
+              <li class="border-b border-line">
+                <a href={postPath(locale, post.slug)} class="group grid gap-3 py-8 md:grid-cols-[9rem_minmax(0,1fr)_9rem] md:gap-10">
+                  <time datetime={isoDate(post.data.pubDate)} class="pt-1 font-mono text-sm text-sand">
+                    {formatDate(post.data.pubDate, locale)}
+                  </time>
+                  <span>
+                    <span class="block text-xl font-semibold leading-snug text-cream decoration-orange decoration-2 underline-offset-[0.2em] group-hover:underline md:text-2xl">
+                      {post.data.title}
+                    </span>
+                    <span class="mt-2 line-clamp-2 block max-w-[65ch] leading-relaxed text-cream-dim">{post.data.description}</span>
+                  </span>
+                  <span class="flex gap-4 pt-1 text-sm text-sand md:flex-col md:gap-1 md:text-right">
+                    <span>{categoryLabel(post.data.category, locale)}</span>
+                    {post.data.readtime && <span>{post.data.readtime}</span>}
+                  </span>
+                </a>
+              </li>
+            )
+        )
+      }
+    </ol>
+
+    {
+      (page.url.prev || page.url.next) && (
+        <nav class="mt-12 flex items-center justify-between text-sm" aria-label={copy.pagesLabel}>
+          {page.url.prev ? (
+            <a href={page.url.prev} class="link">
+              <span aria-hidden="true">←</span> {copy.newerPosts}
+            </a>
+          ) : (
+            <span />
+          )}
+          {page.url.next && (
+            <a href={page.url.next} class="link">
+              {copy.olderPosts} <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </div>
+</Base>

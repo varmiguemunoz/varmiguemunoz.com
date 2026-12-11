@@ -1,0 +1,25 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { homeCopyFor } from '@/data/home';
+import { CAL_LINK } from '@/data/site';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { sticky } = homeCopyFor(Astro.props.locale);
+---
+
+<aside class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-charcoal/95 backdrop-blur-md" aria-label={sticky.title}>
+  <div class="wrap flex items-center justify-between gap-4 py-3">
+    <div class="min-w-0 leading-tight">
+      <p class="truncate font-semibold text-cream">{sticky.title}</p>
+      <p class="hidden text-sm text-sand sm:block">{sticky.note}</p>
+    </div>
+    <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_sticky" class="btn-primary min-h-[48px] shrink-0 px-5">
+      {sticky.cta}
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+</aside>
