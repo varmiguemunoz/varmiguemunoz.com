@@ -8,6 +8,7 @@ category: 'ai-tools'
 tags: ['whatsapp', 'ai agents', 'automation', 'backend']
 authors: ['varmiguemunoz']
 draft: false
+service: 'whatsapp-ai-agents'
 ---
 
 ## The Problem With Most WhatsApp Bots
@@ -143,6 +144,6 @@ Since deploying this architecture at TuVendedor24:
 
 The one thing I'd change: **use a proper agent framework** (like LangGraph or a custom state machine) earlier instead of building the routing logic from scratch. We refactored it at month 3 and saved 40% on complexity.
 
-You can see this platform next to the other systems I run in production on the [homepage](/#case-whatsapp). I also wrote about using a WhatsApp agent to [take over receipt entry into QuickBooks](/blog/whatsapp-to-quickbooks-ai-agent) and about an [AI lead sourcing pipeline with ZoomInfo, Claude and Pipedrive](/blog/ai-lead-sourcing-zoominfo-claude-pipedrive).
+You can see this platform next to the other systems I run in production on the [homepage](/#work). I also wrote about using a WhatsApp agent to [take over receipt entry into QuickBooks](/blog/whatsapp-to-quickbooks-ai-agent) and about an [AI lead sourcing pipeline with ZoomInfo, Claude and Pipedrive](/blog/ai-lead-sourcing-zoominfo-claude-pipedrive).
 
 If you're building a WhatsApp agent and want to talk architecture, [book a call](https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3T7zeEOYTFQmof-sbNifFo37K0uW123TO1tf3L6AEUr-2qhDbR8Txol7-9zoAdi6NfmfNTOtQs).

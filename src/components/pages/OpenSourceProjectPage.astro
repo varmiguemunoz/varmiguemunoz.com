@@ -1,0 +1,137 @@
+---
+import CloseBand from '@/components/home/CloseBand.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHeader from '@/components/shared/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { homeCopyFor } from '@/data/home';
+import { caseStudyFor, type OpenSourceProject } from '@/data/openSource';
+import { pagesCopyFor } from '@/data/pages';
+import { findService } from '@/data/services';
+import { absoluteUrl, ogImagePath } from '@/data/site';
+import { githubUrl } from '@/lib/github';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  project: OpenSourceProject;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const study = caseStudyFor(project.slug, locale);
+const service = findService(study.service, locale);
+const home = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const copy = pages.openSourcePage;
+const path = pathFor(locale, `/open-source/${project.slug}`);
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.openSource, path: pathFor(locale, '/open-source') },
+    { name: project.name, path },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: project.name,
+    description: project.line,
+    url: absoluteUrl(path),
+    codeRepository: githubUrl(project.repo),
+    license: 'https://opensource.org/licenses/MIT',
+    programmingLanguage: 'TypeScript',
+    author: { '@id': PERSON_ID },
+    targetProduct: {
+      '@type': 'SoftwareApplication',
+      name: project.name,
+      url: project.site,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  },
+];
+---
+
+<Base title={study.metaTitle} description={study.metaDescription} locale={locale} image={ogImagePath(locale, `open-source-${project.slug}`)} schema={schema}>
+  <PageHeader
+    crumbs={[
+      { label: pages.crumbs.home, href: homePath(locale) },
+      { label: pages.crumbs.openSource, href: pathFor(locale, '/open-source') },
+    ]}
+    title={project.name}
+    lead={project.line}
+  >
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={githubUrl(project.repo)} target="_blank" rel="noopener noreferrer" data-track={`oss_github_page_${project.slug}`} class="btn-primary">
+        <Icon name="github" size={18} />
+        {copy.code}
+      </a>
+      <a href={project.app} target="_blank" rel="noopener" data-track={`oss_app_page_${project.slug}`} class="btn-ghost">
+        {project.appCta}
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+      <a href={project.site} target="_blank" rel="noopener" class="link inline-flex min-h-[56px] items-center px-2">
+        {project.site.replace('https://www.', '')}
+      </a>
+    </div>
+    <p class="mt-6 font-mono text-xs text-sand">{project.license} {copy.license} / {project.stack.join(' / ')}</p>
+  </PageHeader>
+
+  <section class="section border-t border-line" aria-labelledby="story-title">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+      <h2 id="story-title" class="h-section reveal">{copy.whyTitle}</h2>
+      <div class="space-y-5 text-lg leading-relaxed text-cream-dim">
+        {study.story.map((p) => <p>{p}</p>)}
+        <ul class="space-y-3 pt-3">
+          {
+            project.points.map((point) => (
+              <li class="flex items-start gap-3 text-cream">
+                <Icon name="check" size={20} class="mt-1 shrink-0 text-sage" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line" aria-labelledby="built-title">
+    <div class="wrap">
+      <h2 id="built-title" class="h-section reveal">{copy.builtTitle}</h2>
+      <ol class="mt-14 grid gap-x-12 border-t border-line md:grid-cols-2">
+        {
+          study.architecture.map((item) => (
+            <li class="reveal flex items-start gap-3 border-b border-line py-6 leading-relaxed text-cream">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
+              {item}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-12 max-w-[60ch] text-lg leading-relaxed text-cream-dim">{study.why}</p>
+    </div>
+  </section>
+
+  {
+    service && (
+      <section class="section border-t border-line" aria-labelledby="hire-title">
+        <div class="wrap">
+          <div class="card reveal flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 id="hire-title" class="h-title">{copy.hireTitle}</h2>
+              <p class="mt-3 max-w-[56ch] leading-relaxed text-cream-dim">{copy.hireBody}</p>
+            </div>
+            <a href={pathFor(locale, `/services/${service.slug}`)} class="btn-ghost shrink-0">
+              {service.shortName}
+              <Icon name="arrow-right" size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CloseBand title={home.close.title} body={home.close.body} cta={home.close.cta} />
+</Base>

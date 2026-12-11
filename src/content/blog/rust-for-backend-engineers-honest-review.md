@@ -1,6 +1,6 @@
 ---
 title: 'Rust for Backend Engineers: An Honest Assessment After 6 Months'
-description: 'I spent 6 months building production services in Rust. Here is what actually matters — the borrow checker, async runtime tradeoffs, ecosystem maturity, and whether it is worth it for a full-stack engineer in 2025.'
+description: 'Six months building production services in Rust: the borrow checker, async runtimes, ecosystem maturity, and whether it pays off for full stack work.'
 pubDate: 2025-05-20
 image: 'https://res.cloudinary.com/dy7kvvzgj/image/upload/v1753346481/fozwisstu33btc3psvbg_vx0ff9.webp'
 readtime: '12 min read'
@@ -8,6 +8,7 @@ category: 'dev-tips'
 tags: ['rust', 'backend', 'systems programming', 'performance']
 authors: ['varmiguemunoz']
 draft: false
+service: 'ai-agent-development'
 ---
 
 ## Why I Looked at Rust

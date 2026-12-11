@@ -1,294 +1,209 @@
 ---
 name: varmiguemunoz
-description: Personal site of Miguel Angel Muñoz, AI Integration Engineer. Calm night craft over clean steel paper.
+description: Personal site and funnel of Miguel Angel Muñoz, AI Integration Engineer. Same family as AliMunozAdvisory, Pintoso and Sprintos.
 colors:
-  night-ink: "#0D212B"
-  deep-ink: "#172F3B"
-  ink-rule: "#24404C"
-  campfire-night: "#0E2028"
-  steel-paper: "#F0F3F4"
-  quiet-paper: "#E2E7E9"
-  hairline-steel: "#D3DBDE"
-  card-white: "#FFFFFF"
-  slate-text: "#3A535F"
-  mist: "#8CA6B1"
-  ember-amber: "#F2A93B"
-  banked-ember: "#E0951F"
-  flare-amber: "#FFBD57"
-  focus-teal: "#108CC6"
-  live-green: "#1FB57A"
-  warning-coral: "#FF8A7A"
+  charcoal: "#171513"
+  charcoal-raised: "#201d1a"
+  charcoal-high: "#2b2723"
+  line: "#3a352f"
+  cream: "#f3e8c9"
+  cream-dim: "#cfc4a6"
+  sand: "#c9b99a"
+  orange: "#e77b32"
+  orange-lift: "#f08b45"
+  orange-deep: "#c9621e"
+  orange-ink: "#9c4512"
+  sage: "#9cb778"
+  mustard: "#ddb64f"
+  coral: "#d96c5c"
+  dusk: "#91b3c6"
 typography:
   display:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "4.5rem"
-    fontWeight: 600
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "3.4375rem"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
+  heading:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "3.4375rem"
+    fontWeight: 400
+    lineHeight: 1.05
+    letterSpacing: "-0.02em"
+  display-close:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "4.8125rem"
+    fontWeight: 400
     lineHeight: 1
-    letterSpacing: "-0.03em"
-  headline:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4.4vw, 3.5rem)"
-    fontWeight: 600
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
-  title-lg:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+  figure:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "5.25rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.04em"
   title:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "1.71875rem"
+    fontWeight: 400
+    lineHeight: 1.15
+  quote:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 500
+    lineHeight: 1.3
   lead:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 400
-    lineHeight: 1.4
-  body:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    lineHeight: 1.6
+  body-lg:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.625
-  body-sm:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
+    lineHeight: 1.75
+  body:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.65
   label:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 500
-    lineHeight: 1.25
-  caption:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    lineHeight: 1.33
-  mono:
-    fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  chat:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.375
+  small:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.6
+  console:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  micro:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    letterSpacing: "0.06em"
+  stamp:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 400
+    letterSpacing: "0.06em"
 rounded:
-  sm: "8px"
-  md: "10px"
-  lg: "12px"
-  xl: "12px"
-  2xl: "16px"
-  full: "9999px"
+  xs: "6px"
+  sm: "10px"
+  md: "14px"
+  lg: "22px"
+  pill: "999px"
 spacing:
-  1: "4px"
-  2: "8px"
-  3: "12px"
-  4: "16px"
-  6: "24px"
-  8: "32px"
-  10: "40px"
-  12: "48px"
-  16: "64px"
-  24: "96px"
-  32: "128px"
+  gutter: "2rem"
+  section: "7.5rem"
+  wrap: "1200px"
+  read: "44rem"
 components:
   button-primary:
-    backgroundColor: "{colors.ember-amber}"
-    textColor: "{colors.night-ink}"
+    backgroundColor: "{colors.orange}"
+    textColor: "{colors.charcoal}"
     typography: "{typography.label}"
-    rounded: "{rounded.xl}"
-    padding: "16px 24px"
+    rounded: "{rounded.md}"
+    height: "56px"
   button-primary-hover:
-    backgroundColor: "{colors.banked-ember}"
-  button-hero:
-    backgroundColor: "{colors.ember-amber}"
-    textColor: "{colors.night-ink}"
-    rounded: "{rounded.full}"
-    padding: "12px 24px"
-    height: "48px"
-  button-hero-hover:
-    backgroundColor: "{colors.flare-amber}"
-  button-ink:
-    backgroundColor: "{colors.night-ink}"
-    textColor: "{colors.steel-paper}"
-    rounded: "{rounded.xl}"
-    padding: "12px 20px"
-  button-ink-hover:
-    backgroundColor: "{colors.deep-ink}"
-  chip:
-    backgroundColor: "{colors.card-white}"
-    textColor: "{colors.slate-text}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px"
+    backgroundColor: "{colors.orange-lift}"
+  button-ghost:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    height: "56px"
+  button-dark:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    height: "56px"
   card:
-    backgroundColor: "{colors.card-white}"
-    rounded: "{rounded.2xl}"
-    padding: "32px"
-  input-on-ink:
-    backgroundColor: "{colors.night-ink}"
-    textColor: "{colors.steel-paper}"
-    rounded: "{rounded.xl}"
-    padding: "14px 16px"
-  nav-island:
-    backgroundColor: "{colors.steel-paper}"
-    textColor: "{colors.night-ink}"
-    rounded: "{rounded.full}"
-    height: "64px"
+    backgroundColor: "{colors.charcoal-raised}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.lg}"
+    padding: "40px"
 ---
 
 # Design System: varmiguemunoz
 
 ## Overview
 
-**Creative North Star: "The Night Shift"**
+**Creative North Star: "The working desk"**
 
-The site is the calm hour when the systems keep running and one person is quietly tending them. It opens at night: a looping illustrated film of a small orange machine at a campfire, deep teal navy sky, warm string lights. Then the visitor steps into clean steel paper, where the work is laid out plainly to be read and checked. The night is where the systems run; the paper is where the proof is read.
+A dark desk where the work is visible. The first viewport shows an agent doing a real job (a receipt sent on WhatsApp, logged in QuickBooks) next to the offer, and the page reads like a funnel: proof, method, a live qualifying conversation, the companies and open source code, the two questions everyone asks, the guarantee, and one action repeated, book a free discovery call.
 
-Restraint is the whole method. One warm color, the ember amber, marks the action a visitor should take, the way a fire marks the camp. Everything else is ink on paper or paper on ink. Depth comes from soft ink tinted shadows, never from glow, glass or gradients. Motion is heavy and settled: it arrives, it rests, it does not loop for attention (the hero film is the single exception, and it can be paused).
-
-The system is quiet so that the numbers and the real systems are what people remember. If a choice makes the page feel louder, more futuristic or more like a game, it is the wrong choice.
-
-**Key Characteristics:**
-- Two grounds only: steel paper for reading, night ink for where systems run (hero, contact, code).
-- One warm action color, ember amber, used sparingly.
-- One typeface, Geist, set tight and semibold for display; Geist Mono only for code and figures.
-- Flat surfaces lifted by soft, downward, ink tinted shadows.
-- Heavy, settled motion on a single fluid curve.
+The site belongs to the same family as AliMunozAdvisory, Pintoso and Sprintos: charcoal ground, cream type, one orange for action, the cube isotipo and the Departure Mono display face. It drops mascots and playful voice for a direct, first person, B2B register.
 
 ## Colors
 
-A teal night palette taken from the hero film: ink and grays share the film's sky hue (about 200 degrees), with a single ember of warmth.
-
-### Primary
-- **Ember Amber** (#F2A93B): the one action color. Primary buttons, the hero call to action, text selection, and small marks that guide the eye (list markers, the testimonial quote mark, the underline on hovered or current links). Never a background for a section.
-- **Banked Ember** (#E0951F): hover state of the primary button on paper, ordered list markers in articles.
-- **Flare Amber** (#FFBD57): hover state of the hero call to action on the night ground, where Banked Ember would go muddy.
-
-### Secondary
-- **Night Ink** (#0D212B): headings and primary text on paper, the ink panels (contact section, code blocks, ink buttons), every shadow tint.
-- **Deep Ink** (#172F3B): hover state of ink buttons and dark surfaces, body text inside articles.
-- **Ink Rule** (#24404C): borders and dividers on ink surfaces, input outlines on the contact panel.
-- **Campfire Night** (#0E2028): the hero ground and the readability scrim over the film. Sampled from the film's sky so the copy sits inside the scene rather than on top of it.
-
-### Tertiary
-- **Focus Teal** (#108CC6): keyboard focus rings and focused input borders only. A brighter step of the night sky; it exists to be found, not to decorate.
-- **Live Green** (#1FB57A): availability dot and success states.
-- **Warning Coral** (#FF8A7A): form errors and invalid input borders on the ink contact panel.
-
-### Neutral
-- **Steel Paper** (#F0F3F4): the page ground everywhere outside the hero and ink panels.
-- **Quiet Paper** (#E2E7E9): inline code, quiet fills, image wells.
-- **Card White** (#FFFFFF): cards, chips and the testimonial and case surfaces that sit on Steel Paper.
-- **Hairline Steel** (#D3DBDE): default border and divider color on paper.
-- **Slate Text** (#3A535F): secondary text, leads, metadata, nav links at rest.
-- **Mist** (#8CA6B1): placeholders and tertiary text on ink.
-
-### Named Rules
-**The One Ember Rule.** Ember Amber marks the next action and nothing else. If two amber elements compete in one viewport, one of them is wrong.
-
-**The Two Grounds Rule.** A section sits on Steel Paper or on ink (Night Ink or Campfire Night). There is no third ground, no tinted section bands, no background gradients.
-
-**The Film Hue Rule.** Every neutral (ink, slate, mist, paper, lines) sits on the hero film's teal navy hue, around 200 degrees. A neutral that leans blue, purple or warm gray breaks the link between the hero and the page.
-
-**The Token Only Rule.** Every color comes from the `--ops-*` custom properties in `src/styles/global.css`, through the `ops-*` Tailwind classes or `rgb(var(--ops-*) / alpha)`. A hex value inside a component is a bug. The only exceptions are browser meta tags and email templates, which cannot read CSS variables.
+- **Orange** is action only: buttons, the highlight box behind the key phrase, the announcement bar, the closing band and the 3px top rule on working cards. Orange ink `#9c4512` replaces it on cream. Hover lifts to `#f08b45`.
+- **Charcoal** is the ground. Raised surfaces step to `#201d1a` and `#2b2723`, separated by `#3a352f` hairlines.
+- **Cream** is primary type and the ground of the process band. Cream dim for secondary copy, sand for fine print and labels.
+- **Dusk** (dusty blue) is the agent's voice: its chat bubbles.
+- **Sage** is a confirmed check and live status. **Coral** marks what is not included and form errors. **Mustard** marks prices, metrics on project rows and quote marks.
 
 ## Typography
 
-**Display Font:** Geist (with ui-sans-serif, system-ui)
-**Body Font:** Geist (with ui-sans-serif, system-ui)
-**Label/Mono Font:** Geist Mono (with ui-monospace, SFMono-Regular, Menlo), for code and tabular figures only
+Two faces, both self hosted as Latin subsets in `public/fonts`.
 
-**Character:** One engineered grotesk carries everything, so hierarchy comes from size, weight and tracking rather than from a second voice. Tight, semibold display type reads confident and quiet at the same time.
+- **Departure Mono** carries headings, big figures, prices, the wordmark, console lines and small uppercase marks.
+- **Montserrat** (variable, 100 to 900) carries every sentence people read: leads, body, lists, form labels and buttons at 600.
 
-### Hierarchy
-- **Display** (600, 72px desktop down to 36px on phones, line height 1, -0.03em): the hero headline only, set in three meaningful lines on wide screens.
-- **Headline** (600, clamp(2.25rem, 4.4vw, 3.5rem), 1.02, -0.03em): section headings (`ops-h2`), balanced.
-- **Title large** (600, 30px, 1.2, -0.02em): case titles and the case selector statement from 768px up.
-- **Title** (600, 24px, 1.25, -0.02em): card titles, article subheads, case titles on phones.
-- **Lead** (400, 20px, 1.4): the hero description and section leads on wide screens.
-- **Body** (400, 18px, 1.625): article text and leads, capped near 60 to 70 characters per line.
-- **Body small** (400, 16px, 1.5): dense UI copy, metrics, button text.
-- **Label** (500, 14px): nav links, metadata, compact buttons (600).
-- **Caption** (500, 12px): chips, attributions, stack lists.
-
-Every size snaps to the Tailwind type scale (12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72, 96px). No arbitrary sizes like 15px or 1.75rem; if a size falls between steps, take the step below.
+Hierarchy comes from Departure size steps and Montserrat weight steps.
 
 ### Named Rules
-**The Single Face Rule.** Geist is the only typeface. No italics anywhere, no weight above 700, display never above 96px, tracking never tighter than -0.03em.
+
+- **The No Eyebrow Rule.** No small labels above headings.
+- **The Mono Is Display Rule.** Departure Mono never sets a paragraph.
+- **The One Highlight Rule.** One orange highlight box per heading, on the phrase that carries the promise.
 
 ## Layout
 
-A single centered column with a 1200px max width and 24px side padding, 40px from 768px up (`ops-container`). Sections breathe on a 96px rhythm, 128px from 768px up (`ops-section`). Grids split asymmetrically (roughly 1.3 to 0.7) rather than into equal halves. Spacing follows the Tailwind 4px scale; more space above a heading than below it.
+The wrap is 1200px with a 2rem gutter, and sections are up to 7.5rem tall. Section heads use a 1.1fr/0.9fr split, with the heading on the left and the lead on the right.
 
-The hero is the exception: full bleed, at least one viewport tall on desktop, with the copy in the left 680px and the film's subject kept clear on the right. On phones the hero stacks: copy on Campfire Night, then a square crop of the film, then the metrics strip.
-
-Breakpoints are Tailwind's defaults (640, 768, 1024, 1280px).
-
-## Elevation & Depth
-
-Surfaces are flat and separated by ground (paper vs ink) and by hairline borders. Where a surface needs to lift, it uses a soft shadow that falls downward with a strong negative spread, always tinted with Night Ink so it reads as shade rather than as a glow.
-
-### Shadow Vocabulary
-- **Rest lift** (`box-shadow: 0 20px 48px -32px rgb(13 33 43 / 0.45)`): cards and case figures resting on paper.
-- **Raised panel** (`box-shadow: 0 24px 48px -24px rgb(13 33 43 / 0.6)`): expanded rows, code blocks, the portrait.
-- **Button lift** (`box-shadow: 0 12px 28px -14px rgb(13 33 43 / 0.45)`): primary buttons on paper; deepens to 0.55 on hover.
-- **Ember lift** (`box-shadow: 0 16px 32px -16px rgb(242 169 59 / 0.55)`): the hero call to action on the night ground, the only warm shadow.
-
-### Named Rules
-**The Ink Shadow Rule.** Shadows are always Night Ink tinted, always offset downward, never black, never zero offset halos.
-
-**The No Glass Rule.** No backdrop blur slabs, no translucent panels. The nav island is opaque paper.
-
-## Shapes
-
-Gently rounded, never soft. Inline code and focus rings use 8px; buttons, inputs and figures 12px; cards, code blocks, article images and large panels 16px; chips, the nav island, the hero call to action, icon buttons and scrollbar thumbs are full pills. Nothing else. Borders are 1px hairlines, all the way around or not at all.
+- **Hero:** copy and trust row on the left, the agent console on the right. It stacks under 1024px.
+- **Cases and companies:** ruled ledgers, not card grids.
+- **Process:** the single cream band.
+- **Blog and legal pages:** a single 44rem reading column.
 
 ## Components
 
-### Buttons
-- **Shape:** gently rounded (12px); the hero call to action and nav button are pills (9999px).
-- **Primary:** Ember Amber with Night Ink text, 16px by 24px padding, 16px semibold, Button lift shadow. Hover moves to Banked Ember and deepens the shadow.
-- **Hero call to action:** Ember Amber pill, 48px tall, Ember lift; hover moves to Flare Amber; press scales to 0.98; the arrow nudges 3px.
-- **Ink:** Night Ink with Steel Paper text, 12px by 20px, 14px semibold; hover Deep Ink.
-- **Link:** semibold Night Ink with a 1px underline at 30% ink, turning Ember Amber on hover.
+- **Agent console (signature, hero):** a raised card with an orange top rule, a live status dot and the incoming WhatsApp message with its attachment. The steps tick in on load, typing dots precede the dusk reply, and output rows sit at the bottom with a replay control.
+- **Qualifying demo (signature, mid page):** a WhatsApp conversation that plays message by message when it scrolls into view, beside a checklist that lights up per answer. It has a replay control. Reduced motion shows everything at once.
+- **Ledger rows:** big Departure figures with a label, the system name, a summary and stack chips.
+- **Scope pair:** an orange bordered "You get" card next to a quiet "You don't get" card.
+- **Stamp:** a dashed sage circle rotated -6deg for the free discovery call and the guarantee.
+- **Mid CTA:** the primary button plus one line of fine print, after each proof section.
+- **Sticky bar:** a fixed bottom bar with "Free discovery call" and a primary button on every marketing page.
+- **Closing band:** a full orange section with the close headline and a dark button.
 
-### Chips
-- **Style:** Card White pill with a Hairline Steel border, 12px medium Slate Text, 4px by 12px.
+## Motion
 
-### Cards / Containers
-- **Corner Style:** 16px.
-- **Background:** Card White on Steel Paper.
-- **Shadow Strategy:** Rest lift.
-- **Border:** none.
-- **Internal Padding:** 32px.
+Motion lives in a few authored moments:
 
-### Inputs / Fields
-- **Style:** on the ink contact panel: Night Ink fill, 1px Ink Rule border, 12px corners, 14px by 16px padding, Steel Paper text, Mist placeholder.
-- **Focus:** border turns Focus Teal.
-- **Error / Disabled:** border and message turn Warning Coral; messages are specific and sit under the field.
+- Hero words rise, then the highlight box sweeps.
+- The console plays once.
+- The demo plays on scroll.
+- Sections reveal with CSS `animation-timeline: view()` where supported.
 
-### Navigation
-- **At rest over the hero:** transparent, white Geist 14px medium links, white pill button.
-- **After scroll:** an opaque Steel Paper island (920px max, 64px tall, pill, hairline ring plus soft shadow) floats 24px from the top; links turn Slate Text, the button turns Night Ink.
-- **Hover / current:** Ember Amber underline slides in under the link.
-- **Mobile:** a two line toggle that turns into an X; the menu is a full screen opaque Steel Paper sheet with large semibold links that rise in one after another.
-
-### The Campfire Film (signature)
-A 3 second, silent, looping illustrated film behind the hero. A poster image paints first, the film fades in when it plays, it pauses off screen and on demand (a visible pause button), and reduced motion or data saver visitors get only the poster.
+Content is visible by default without JS and under reduced motion. No GSAP.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** take every color from the `--ops-*` tokens via `ops-*` classes or `rgb(var(--ops-*) / alpha)`.
-- **Do** keep Ember Amber for the single next action per viewport.
-- **Do** use Campfire Night scrims only where text sits over the film, and keep the subject of the film clear.
-- **Do** animate on the fluid curve (`var(--ops-ease-fluid)`, cubic-bezier(0.32, 0.72, 0, 1)) for nav, hero and menus, and the expo out curve (`ease-out-expo`) for section reveals.
-- **Do** respect reduced motion everywhere: content visible, no film, no transitions that hide content.
-
-### Don't:
-- **Don't** introduce a second typeface, italics, or monospace as decoration.
-- **Don't** use gradients as backgrounds or on text; the only gradients are readability scrims over the film.
-- **Don't** use glassmorphism, glows, neon, or black shadows.
-- **Don't** add a third section ground or tinted bands between Steel Paper and ink.
-- **Don't** hardcode hex colors in components.
+- **Do** label demonstration data as illustrative and keep client names private.
+- **Do** keep every CTA pointing to the free discovery call or the contact form.
+- **Do** keep a public rate off the site. Pricing is quoted after the discovery call.
+- **Don't** add a mascot, emoji, countdowns or invented proof.
+- **Don't** set paragraphs in Departure Mono.
+- **Don't** use gradients, glass or glows as decoration.

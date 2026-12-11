@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import type { LegalDocument } from '@/data/legal';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  document: LegalDocument;
+  locale: Locale;
+}
+
+const { document, locale } = Astro.props;
+
+const isHeading = (block: string) => /^\d+\.\s/.test(block);
+const blocks = document.text
+  .trim()
+  .split(/\n\s*\n/)
+  .map((block) => block.trim())
+  .filter(Boolean);
+---
+
+<Base title={`${document.title} | Miguel Muñoz`} description={document.description} locale={locale} sticky={false}>
+  <article class="wrap pb-24 pt-12 md:pb-[7.5rem] md:pt-20">
+    <div class="mx-auto max-w-read">
+      <h1 class="h-display">{document.title}</h1>
+      <p class="mt-5 font-mono text-sm text-sand">{document.updated}</p>
+      <div class="prose-read mt-12">
+        {blocks.map((block) => (isHeading(block) ? <h2>{block}</h2> : <p>{block}</p>))}
+      </div>
+    </div>
+  </article>
+</Base>

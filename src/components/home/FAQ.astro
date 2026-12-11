@@ -1,0 +1,47 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  leadLink?: string;
+  leadHref?: string;
+  items: { q: string; a: string }[];
+}
+
+const { title, lead, leadLink, leadHref = '#contact', items } = Astro.props;
+---
+
+<section id="faq" class="section border-t border-line" aria-labelledby="faq-title">
+  <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h2 id="faq-title" class="h-section reveal">{title}</h2>
+      {
+        lead && (
+          <p class="lead mt-5">
+            {lead}{' '}
+            <a href={leadHref} class="link">
+              {leadLink}
+            </a>
+          </p>
+        )
+      }
+    </div>
+
+    <div class="border-t border-line">
+      {
+        items.map((item) => (
+          <details class="faq group border-b border-line">
+            <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-cream">
+              {item.q}
+              <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-orange transition-transform duration-500 ease-settle group-hover:border-cream-dim">
+                <Icon name="plus" size={16} />
+              </span>
+            </summary>
+            <p class="max-w-[62ch] pb-7 leading-relaxed text-cream-dim">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

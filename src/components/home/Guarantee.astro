@@ -1,0 +1,35 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import type { HomeCopy } from '@/data/home';
+import { CAL_LINK } from '@/data/site';
+
+interface Props {
+  copy: HomeCopy['guarantee'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="pb-24 md:pb-[7.5rem]" aria-labelledby="guarantee-title">
+  <div class="wrap">
+    <div class="reveal flex flex-col gap-10 rounded-lg border border-dashed border-line p-8 md:flex-row md:items-center md:gap-14 md:p-12">
+      <div
+        class="grid h-36 w-36 shrink-0 -rotate-6 place-items-center rounded-full border-2 border-dashed border-sage text-center"
+        aria-hidden="true"
+      >
+        <span>
+          <span class="block font-mono text-3xl leading-none text-sage">{copy.stampTop}</span>
+          <span class="mt-2 block px-3 font-mono text-[0.6875rem] uppercase leading-tight tracking-[0.06em] text-cream-dim">{copy.stampBottom}</span>
+        </span>
+      </div>
+      <div class="flex-1">
+        <h2 id="guarantee-title" class="h-title text-[clamp(1.6rem,3vw,2.4rem)]">{copy.title}</h2>
+        <p class="mt-4 max-w-[60ch] leading-relaxed text-cream-dim">{copy.body}</p>
+        <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_guarantee" class="btn-primary mt-7">
+          {copy.cta}
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

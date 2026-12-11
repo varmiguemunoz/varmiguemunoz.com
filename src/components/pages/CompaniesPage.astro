@@ -1,0 +1,52 @@
+---
+import CloseBand from '@/components/home/CloseBand.astro';
+import Companies from '@/components/home/Companies.astro';
+import Base from '@/layouts/Base.astro';
+import { companiesFor } from '@/data/companies';
+import { homeCopyFor } from '@/data/home';
+import { pagesCopyFor } from '@/data/pages';
+import { absoluteUrl, ogImagePath } from '@/data/site';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const companies = companiesFor(locale);
+const home = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const copy = pages.companies;
+const path = pathFor(locale, '/companies');
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.companies, path },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    url: absoluteUrl(path),
+    itemListElement: companies.map((company, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Organization',
+        name: company.name,
+        url: company.url,
+        description: company.line,
+        founder: { '@id': PERSON_ID },
+      },
+    })),
+  },
+];
+---
+
+<Base title={copy.metaTitle} description={copy.metaDescription} locale={locale} image={ogImagePath(locale, 'companies')} schema={schema}>
+  <div class="pt-6">
+    <Companies title={copy.title} lead={copy.lead} companies={companies} headingLevel="h1" locale={locale} />
+  </div>
+  <CloseBand title={home.close.title} body={home.close.body} cta={home.close.cta} />
+</Base>

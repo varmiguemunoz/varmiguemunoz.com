@@ -1,0 +1,14 @@
+---
+import OpenSourceProjectPage from '@/components/pages/OpenSourceProjectPage.astro';
+import { openSourceFor, type OpenSourceProject } from '@/data/openSource';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return openSourceFor('en').map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: OpenSourceProject };
+---
+
+<OpenSourceProjectPage project={project} locale="en" />

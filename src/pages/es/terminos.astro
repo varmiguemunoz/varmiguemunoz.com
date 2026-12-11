@@ -1,0 +1,8 @@
+---
+import LegalPage from '@/components/shared/LegalPage.astro';
+import { legalDocument } from '@/data/legal';
+
+export const prerender = true;
+---
+
+<LegalPage document={legalDocument('terms', 'es')} locale="es" />

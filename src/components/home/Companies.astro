@@ -1,0 +1,74 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import type { Company } from '@/data/companies';
+import { withUtm } from '@/data/site';
+import { pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  title: string;
+  lead: string;
+  companies: Company[];
+  more?: { label: string; href: string };
+  headingLevel?: 'h1' | 'h2';
+  locale: Locale;
+}
+
+const { title, lead, companies, more, headingLevel = 'h2', locale } = Astro.props;
+const Heading = headingLevel;
+---
+
+<section id="companies" class="section border-t border-line" aria-labelledby="companies-title">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+      <Heading id="companies-title" class:list={['reveal', headingLevel === 'h1' ? 'h-display' : 'h-section']}>{title}</Heading>
+      <p class="lead lg:justify-self-end">{lead}</p>
+    </div>
+
+    <ul class="mt-16 border-t border-line">
+      {
+        companies.map((company) => (
+          <li class="reveal grid gap-8 border-b border-line py-10 md:py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,0.75fr)] lg:gap-12">
+            <div>
+              <h3 class="break-words font-mono text-[clamp(1.6rem,2.3vw,2rem)] leading-none tracking-[-0.02em] text-cream">{company.name}</h3>
+              <p class="mt-3 font-mono text-sm text-orange">{company.domain}</p>
+              <p class="mt-4 text-sm text-sand">{company.market}</p>
+            </div>
+            <div>
+              <p class="max-w-[52ch] text-lg leading-relaxed text-cream-dim">{company.line}</p>
+              <ul class="mt-5 space-y-2.5">
+                {company.sells.map((item) => (
+                  <li class="flex items-start gap-2.5 text-cream">
+                    <Icon name="check" size={18} class="mt-0.5 shrink-0 text-sage" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="flex flex-col items-start gap-5 lg:items-end lg:text-right">
+              {company.price && <p class="font-mono text-base leading-snug text-mustard">{company.price}</p>}
+              <a
+                href={withUtm(company.url, 'companies')}
+                target="_blank"
+                rel="noopener"
+                data-track={`company_${company.id}`}
+                class="btn-ghost min-h-[48px] px-5 text-sm"
+              >
+                {company.cta}
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      more && (
+        <a href={pathFor(locale, more.href)} class="link mt-10 inline-block text-sm">
+          {more.label}
+          <span aria-hidden="true"> →</span>
+        </a>
+      )
+    }
+  </div>
+</section>

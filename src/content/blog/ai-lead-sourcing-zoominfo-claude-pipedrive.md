@@ -7,6 +7,7 @@ tags: ['lead generation', 'ai agents', 'zoominfo', 'pipedrive', 'claude', 'crm a
 authors: ['varmiguemunoz']
 readtime: '6 min read'
 draft: false
+service: 'ai-automation'
 ---
 
 The sales team at a food and beverage exporter was spending most of its week on work that is not selling. Searching ZoomInfo for companies that fit. Googling each one to understand what it does. Finding the right person to talk to. Typing all of it into Pipedrive. Only then could someone pick up the phone.
@@ -91,6 +92,6 @@ A pipeline like this pays off when:
 
 If your team only works a handful of leads a month, a good manual routine is enough. If they work dozens a week, the hours add up fast.
 
-This build sits next to the other production systems on the [homepage](/#case-leads). If your team uses WhatsApp as a sales channel, read how I built [a WhatsApp AI platform that handles 1,000+ conversations a day](/blog/whatsapp-ai-agents-production-architecture), and for finance teams, how a [WhatsApp agent took over receipt entry into QuickBooks](/blog/whatsapp-to-quickbooks-ai-agent).
+This build sits next to the other production systems on the [homepage](/#work). If your team uses WhatsApp as a sales channel, read how I built [a WhatsApp AI platform that handles 1,000+ conversations a day](/blog/whatsapp-ai-agents-production-architecture), and for finance teams, how a [WhatsApp agent took over receipt entry into QuickBooks](/blog/whatsapp-to-quickbooks-ai-agent).
 
 If your sales team is still building lead lists by hand, [send me two lines about your process](/#contact) and I will tell you honestly what is worth automating.

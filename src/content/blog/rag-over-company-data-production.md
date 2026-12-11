@@ -7,6 +7,7 @@ tags: ['rag', 'retrieval augmented generation', 'ai agents', 'llm', 'knowledge b
 authors: ['varmiguemunoz']
 readtime: '7 min read'
 draft: false
+service: 'ai-agent-development'
 ---
 
 Most RAG tutorials end where the real work starts. They load a few PDFs into a vector database, ask a question, get a nice answer, and stop. Then the system meets real company data: numbers that change every day, records that contradict each other, and users who ask things the documents never covered.

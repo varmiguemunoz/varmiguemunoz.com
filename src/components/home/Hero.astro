@@ -1,0 +1,55 @@
+---
+import AgentConsole from '@/components/home/AgentConsole.astro';
+import Icon from '@/components/shared/Icon.astro';
+import type { HomeCopy } from '@/data/home';
+import { CAL_LINK } from '@/data/site';
+
+interface Props {
+  copy: HomeCopy['hero'];
+  console: HomeCopy['console'];
+}
+
+const { copy, console: consoleCopy } = Astro.props;
+---
+
+<section class="relative overflow-hidden" aria-labelledby="hero-title">
+  <div class="wrap grid items-center gap-14 pb-24 pt-12 md:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-16 lg:pb-28 lg:pt-20">
+    <div>
+      <h1 id="hero-title" class="h-display" data-words>
+        {
+          copy.titleWords.map((word, i) => (
+            <>
+              <span class="w" style={`--i:${i}`}>{word}</span>{' '}
+            </>
+          ))
+        }
+        <span class="hl" data-sweep>{copy.titleHighlight}</span>
+      </h1>
+
+      <p class="lead mt-7" data-rise style="--delay:0.75s">{copy.lead}</p>
+
+      <div class="mt-9 flex flex-wrap gap-3" data-rise style="--delay:0.9s">
+        <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_hero" class="btn-primary">
+          {copy.primary}
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a href={copy.secondary.href} class="btn-ghost">{copy.secondary.label}</a>
+      </div>
+
+      <ul class="mt-9 flex flex-col gap-2.5 text-sm text-cream-dim sm:flex-row sm:flex-wrap sm:gap-x-6" data-rise style="--delay:1.05s">
+        {
+          copy.trust.map((item) => (
+            <li class="flex items-center gap-2">
+              <Icon name="check" size={16} class="shrink-0 text-sage" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:pl-4" data-rise style="--delay:0.35s">
+      <AgentConsole copy={consoleCopy} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { CAL_LINK } from '@/data/site';
+
+interface Props {
+  title: string;
+  body: string;
+  cta: string;
+}
+
+const { title, body, cta } = Astro.props;
+---
+
+<section class="bg-orange text-charcoal" aria-labelledby="close-title">
+  <div class="wrap flex flex-col items-center gap-7 py-24 text-center md:py-28">
+    <h2 id="close-title" class="h-close max-w-4xl">{title}</h2>
+    <p class="max-w-[46ch] text-lg font-medium leading-relaxed">{body}</p>
+    <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_close" class="btn-dark mt-2 px-8">
+      {cta}
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+</section>

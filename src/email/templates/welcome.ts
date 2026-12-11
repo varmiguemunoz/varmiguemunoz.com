@@ -1,28 +1,69 @@
 import type { WelcomeEmailInput } from '@/interfaces/email';
 import { escapeHtml } from '../html.ts';
-import { CAL_LINK } from '@/components/ops/data';
+import { CAL_LINK } from '@/data/site';
+
+const COPY = {
+  en: {
+    subject: (first: string) => `Got your message, ${first}`,
+    heading: (first: string) => `Got it, ${first}. Talk soon.`,
+    introStart: 'Thanks for reaching out. Your message is in my inbox and I will reply personally within',
+    introTime: '24 hours',
+    introEnd: 'usually sooner, with a direct read on whether it is a fit.',
+    sentLabel: 'What you sent',
+    callPrompt: 'Prefer to talk it through sooner?',
+    callCta: 'Book a free 30 minute call',
+    role: 'AI Integration Engineer',
+    footer: 'You are receiving this because you contacted me through varmiguemunoz.com.',
+    greeting: (first: string) => `Hi ${first},`,
+    textIntro:
+      'Thanks for reaching out. Your message is in my inbox and I will reply personally within 24 hours, usually sooner, with a direct read on whether it is a fit.',
+    textCall: 'Want to talk sooner? Book a free 30 minute call:',
+    siteUrl: 'https://www.varmiguemunoz.com',
+  },
+  es: {
+    subject: (first: string) => `Recibí tu mensaje, ${first}`,
+    heading: (first: string) => `Recibido, ${first}. Hablamos pronto.`,
+    introStart: 'Gracias por escribirme. Tu mensaje ya está en mi bandeja y te respondo personalmente en menos de',
+    introTime: '24 horas',
+    introEnd: 'casi siempre antes, con una opinión directa sobre si encaja.',
+    sentLabel: 'Lo que enviaste',
+    callPrompt: '¿Prefieres hablarlo antes?',
+    callCta: 'Agenda una llamada gratis de 30 minutos',
+    role: 'Ingeniero de integración de IA',
+    footer: 'Recibes este correo porque me escribiste desde varmiguemunoz.com.',
+    greeting: (first: string) => `Hola ${first},`,
+    textIntro:
+      'Gracias por escribirme. Tu mensaje ya está en mi bandeja y te respondo personalmente en menos de 24 horas, casi siempre antes, con una opinión directa sobre si encaja.',
+    textCall: '¿Quieres hablar antes? Agenda una llamada gratis de 30 minutos:',
+    siteUrl: 'https://www.varmiguemunoz.com/es',
+  },
+};
+
+const copyFor = (input: WelcomeEmailInput) => COPY[input.locale] ?? COPY.en;
+
+const firstName = (input: WelcomeEmailInput) => input.name.split(/\s+/)[0] || input.name;
 
 function subject(input: WelcomeEmailInput): string {
-  const first = input.name.split(/\s+/)[0] || input.name;
-  return `Got your message, ${first}`;
+  return copyFor(input).subject(firstName(input));
 }
 
 function html(input: WelcomeEmailInput): string {
-  const first = escapeHtml(input.name.split(/\s+/)[0] || input.name);
+  const first = escapeHtml(firstName(input));
   const message = escapeHtml(input.message);
+  const copy = copyFor(input);
 
   const C = {
     paper: '#EEF1F4',
     white: '#FFFFFF',
-    ink: '#0E1A2B',
+    ink: '#171513',
     slate: '#3B4A5E',
     line: '#D5DBE3',
-    amber: '#F2A93B',
+    amber: '#E77B32',
   };
 
   return `
     <!DOCTYPE html>
-    <html lang="en">
+    <html lang="${input.locale}">
       <head>
         <meta charset="UTF-8" />
         <meta
@@ -144,7 +185,7 @@ function html(input: WelcomeEmailInput): string {
                         color: ${C.ink};
                       "
                     >
-                      Got it, ${first}. Talk soon.
+                      ${copy.heading(first)}
                     </h1>
 
                     <p
@@ -155,10 +196,9 @@ function html(input: WelcomeEmailInput): string {
                         color: ${C.slate};
                       "
                     >
-                      Thanks for reaching out. Your message is in my inbox
-                      and I will reply personally within
-                      <strong style="color: ${C.ink};">24 hours</strong>,
-                      usually sooner, with a direct read on whether it is a fit.
+                      ${copy.introStart}
+                      <strong style="color: ${C.ink};">${copy.introTime}</strong>,
+                      ${copy.introEnd}
                     </p>
 
                     <p
@@ -170,7 +210,7 @@ function html(input: WelcomeEmailInput): string {
                         color: ${C.slate};
                       "
                     >
-                      What you sent
+                      ${copy.sentLabel}
                     </p>
 
                     <div
@@ -196,7 +236,7 @@ function html(input: WelcomeEmailInput): string {
                         color: ${C.slate};
                       "
                     >
-                      Prefer to talk it through sooner?
+                      ${copy.callPrompt}
                     </p>
 
                     <table
@@ -225,7 +265,7 @@ function html(input: WelcomeEmailInput): string {
                               text-decoration: none;
                             "
                           >
-                            Book a 30-minute call &rarr;
+                            ${copy.callCta} &rarr;
                           </a>
                         </td>
                       </tr>
@@ -256,11 +296,11 @@ function html(input: WelcomeEmailInput): string {
                           <strong>Miguel Angel Muñoz</strong>
                           <br />
                           <span style="color: ${C.slate};">
-                            AI Integration Engineer
+                            ${copy.role}
                           </span>
                           <br />
                           <a
-                            href="https://www.varmiguemunoz.com"
+                            href="${copy.siteUrl}"
                             style="
                               color: ${C.ink};
                               text-decoration: underline;
@@ -285,8 +325,7 @@ function html(input: WelcomeEmailInput): string {
                       text-align: center;
                     "
                   >
-                    You are receiving this because you contacted me
-                    through varmiguemunoz.com.
+                    ${copy.footer}
                   </td>
                 </tr>
               </table>
@@ -299,23 +338,23 @@ function html(input: WelcomeEmailInput): string {
 }
 
 function text(input: WelcomeEmailInput): string {
-  const first = input.name.split(/\s+/)[0] || input.name;
+  const copy = copyFor(input);
 
   return `
-Hi ${first},
+${copy.greeting(firstName(input))}
 
-Thanks for reaching out. Your message is in my inbox and I will reply personally within 24 hours, usually sooner, with a direct read on whether it is a fit.
+${copy.textIntro}
 
-What you sent:
+${copy.sentLabel}:
 ${input.message}
 
-Want to talk sooner? Book a 30-minute call: ${CAL_LINK}
+${copy.textCall} ${CAL_LINK}
 
 Miguel Angel Muñoz
-AI Integration Engineer
-https://www.varmiguemunoz.com
+${copy.role}
+${copy.siteUrl}
 
-You are receiving this because you contacted me through varmiguemunoz.com.
+${copy.footer}
   `.trim();
 }
 

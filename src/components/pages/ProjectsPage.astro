@@ -1,0 +1,61 @@
+---
+import CloseBand from '@/components/home/CloseBand.astro';
+import PageHeader from '@/components/shared/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { homeCopyFor } from '@/data/home';
+import { pagesCopyFor } from '@/data/pages';
+import { projectsFor } from '@/data/projects';
+import { ogImagePath } from '@/data/site';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const home = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const copy = pages.projects;
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.projects, path: pathFor(locale, '/projects') },
+  ]),
+];
+---
+
+<Base title={copy.metaTitle} description={copy.metaDescription} locale={locale} image={ogImagePath(locale, 'projects')} schema={schema}>
+  <PageHeader crumbs={[{ label: pages.crumbs.home, href: homePath(locale) }]} title={copy.title} lead={copy.lead} />
+
+  <section class="border-t border-line pb-24 md:pb-[7.5rem]" aria-label={copy.listLabel}>
+    <ul class="wrap">
+      {
+        projectsFor(locale).map((project) => (
+          <li class="reveal grid gap-8 border-b border-line py-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div>
+              <h2 class="h-title">{project.name}</h2>
+              <p class="mt-3 text-cream-dim">{project.line}</p>
+              <p class="mt-5 font-mono text-base text-mustard">{project.metric}</p>
+            </div>
+            <div>
+              <div class="space-y-4 leading-relaxed text-cream-dim">
+                {project.body.map((p) => <p>{p}</p>)}
+              </div>
+              <p class="mt-5 font-mono text-xs leading-relaxed text-sand">{project.stack.join(' / ')}</p>
+              {project.link && (
+                <a href={pathFor(locale, project.link.href)} class="link mt-5 inline-block text-sm">
+                  {project.link.label}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CloseBand title={home.close.title} body={home.close.body} cta={home.close.cta} />
+</Base>

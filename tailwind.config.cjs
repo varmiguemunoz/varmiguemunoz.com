@@ -1,56 +1,54 @@
 /** @type {import('tailwindcss').Config} */
 
+const channel = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
-  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
-  prefix: '',
+  content: ['./src/**/*.{astro,html,js,ts,md,mdx}'],
   theme: {
-    container: {
-      center: true,
-      padding: '2rem',
-      screens: {
-        '2xl': '1400px',
-      },
-    },
     extend: {
       fontFamily: {
-        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Departure Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        // Night Shift palette. Values live in src/styles/global.css (:root) as RGB channels.
-        ops: {
-          ink: 'rgb(var(--ops-ink) / <alpha-value>)',
-          'ink-2': 'rgb(var(--ops-ink-2) / <alpha-value>)',
-          'ink-3': 'rgb(var(--ops-ink-3) / <alpha-value>)',
-          night: 'rgb(var(--ops-night) / <alpha-value>)',
-          paper: 'rgb(var(--ops-paper) / <alpha-value>)',
-          'paper-2': 'rgb(var(--ops-paper-2) / <alpha-value>)',
-          line: 'rgb(var(--ops-line) / <alpha-value>)',
-          slate: 'rgb(var(--ops-slate) / <alpha-value>)',
-          mist: 'rgb(var(--ops-mist) / <alpha-value>)',
-          signal: 'rgb(var(--ops-signal) / <alpha-value>)',
-          amber: 'rgb(var(--ops-amber) / <alpha-value>)',
-          'amber-deep': 'rgb(var(--ops-amber-deep) / <alpha-value>)',
-          'amber-bright': 'rgb(var(--ops-amber-bright) / <alpha-value>)',
-          live: 'rgb(var(--ops-live) / <alpha-value>)',
-          danger: 'rgb(var(--ops-danger) / <alpha-value>)',
+        charcoal: {
+          DEFAULT: channel('charcoal'),
+          raised: channel('charcoal-raised'),
+          high: channel('charcoal-high'),
         },
+        line: channel('line'),
+        cream: {
+          DEFAULT: channel('cream'),
+          dim: channel('cream-dim'),
+        },
+        sand: channel('sand'),
+        orange: {
+          DEFAULT: channel('orange'),
+          deep: channel('orange-deep'),
+          ink: channel('orange-ink'),
+          lift: channel('orange-lift'),
+        },
+        sage: channel('sage'),
+        mustard: channel('mustard'),
+        coral: channel('coral'),
+        dusk: channel('dusk'),
       },
       borderColor: {
-        DEFAULT: 'rgb(var(--ops-line) / <alpha-value>)',
-      },
-      transitionTimingFunction: {
-        fluid: 'var(--ops-ease-fluid)',
-        'out-expo': 'var(--ops-ease-out-expo)',
+        DEFAULT: channel('line'),
       },
       borderRadius: {
-        lg: '0.75rem',
-        md: 'calc(0.75rem - 2px)',
-        sm: 'calc(0.75rem - 4px)',
+        sm: '10px',
+        md: '14px',
+        lg: '22px',
+      },
+      maxWidth: {
+        wrap: '1200px',
+        read: '44rem',
+      },
+      transitionTimingFunction: {
+        settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
       },
     },
   },
-
-  plugins: [require('@tailwindcss/typography'), require('@tailwindcss/aspect-ratio'), require('tailwindcss-animate')],
+  plugins: [],
 };

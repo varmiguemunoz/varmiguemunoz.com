@@ -1,0 +1,80 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import type { HomeCopy } from '@/data/home';
+import type { OpenSourceProject } from '@/data/openSource';
+import { MIN_STARS_TO_SHOW, githubStars, githubUrl } from '@/lib/github';
+import { pathFor, type Locale } from '@/lib/i18n';
+
+interface Props {
+  copy: HomeCopy['openSource'];
+  projects: OpenSourceProject[];
+  showMore?: boolean;
+  locale: Locale;
+}
+
+const { copy, projects, showMore = true, locale } = Astro.props;
+const stars = await Promise.all(projects.map((p) => githubStars(p.repo)));
+const showStars = (count: number | null) => count !== null && count >= MIN_STARS_TO_SHOW;
+---
+
+<section id="open-source" class="section border-t border-line" aria-labelledby="oss-title">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+      <h2 id="oss-title" class="h-section reveal">{copy.title}</h2>
+      <p class="lead lg:justify-self-end">{copy.lead}</p>
+    </div>
+
+    <div class="mt-16 grid gap-6 lg:grid-cols-2">
+      {
+        projects.map((project, i) => (
+          <article class="card reveal flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="h-title text-cream">{project.name}</h3>
+              <span class="flex items-center gap-3 font-mono text-xs text-sand">
+                <span class="rounded-sm border border-line px-2 py-1">{project.license}</span>
+                {showStars(stars[i]) && (
+                  <span class="flex items-center gap-1.5">
+                    <Icon name="star" size={14} class="text-mustard" />
+                    {stars[i]} <span class="sr-only">{copy.stars}</span>
+                  </span>
+                )}
+              </span>
+            </div>
+            <p class="mt-5 leading-relaxed text-cream-dim">{project.line}</p>
+            <ul class="mt-6 space-y-2.5">
+              {project.points.map((point) => (
+                <li class="flex items-start gap-2.5 text-cream">
+                  <Icon name="check" size={18} class="mt-0.5 shrink-0 text-sage" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6 font-mono text-xs leading-relaxed text-sand">{project.stack.join(' / ')}</p>
+            <div class="mt-auto flex flex-wrap gap-3 pt-8">
+              <a href={githubUrl(project.repo)} target="_blank" rel="noopener noreferrer" data-track={`oss_github_${project.slug}`} class="btn-primary min-h-[48px] px-5 text-sm">
+                <Icon name="github" size={18} />
+                {copy.code}
+              </a>
+              <a href={project.app} target="_blank" rel="noopener" data-track={`oss_app_${project.slug}`} class="btn-ghost min-h-[48px] px-5 text-sm">
+                {project.appCta}
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+              <a href={pathFor(locale, `/open-source/${project.slug}`)} class="link inline-flex min-h-[48px] items-center text-sm">
+                {copy.caseStudy}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    {
+      showMore && (
+        <a href={pathFor(locale, copy.more.href)} class="link mt-10 inline-block text-sm">
+          {copy.more.label}
+          <span aria-hidden="true"> →</span>
+        </a>
+      )
+    }
+  </div>
+</section>

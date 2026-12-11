@@ -1,0 +1,42 @@
+---
+import About from '@/components/home/About.astro';
+import CloseBand from '@/components/home/CloseBand.astro';
+import Testimonials from '@/components/home/Testimonials.astro';
+import Base from '@/layouts/Base.astro';
+import { homeCopyFor } from '@/data/home';
+import { pagesCopyFor } from '@/data/pages';
+import { absoluteUrl, ogImagePath } from '@/data/site';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const home = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const path = pathFor(locale, '/about');
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.about, path },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: absoluteUrl(path),
+    inLanguage: locale,
+    mainEntity: { '@id': PERSON_ID },
+  },
+];
+---
+
+<Base title={pages.about.metaTitle} description={pages.about.metaDescription} locale={locale} image={ogImagePath(locale, 'about')} schema={schema}>
+  <div class="pt-4">
+    <About copy={home.about} headingLevel="h1" showMore={false} locale={locale} closeLabel={pages.closeLabel} />
+  </div>
+  <Testimonials copy={home.testimonials} />
+  <CloseBand title={home.close.title} body={home.close.body} cta={home.close.cta} />
+</Base>

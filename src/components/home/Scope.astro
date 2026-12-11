@@ -1,0 +1,50 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import type { HomeCopy } from '@/data/home';
+
+interface Props {
+  copy: HomeCopy['scope'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section border-t border-line" aria-labelledby="scope-title">
+  <div class="wrap">
+    <h2 id="scope-title" class="h-section reveal max-w-3xl">{copy.title}</h2>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-2">
+      <div class="reveal rounded-lg border-2 border-orange bg-charcoal-raised p-8 md:p-10">
+        <h3 class="font-mono text-2xl text-orange">{copy.includedTitle}</h3>
+        <ul class="mt-7 space-y-4">
+          {
+            copy.included.map((item) => (
+              <li class="flex items-start gap-3 text-lg leading-snug text-cream">
+                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sage text-charcoal">
+                  <Icon name="check" size={14} />
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reveal rounded-lg border border-line p-8 md:p-10">
+        <h3 class="font-mono text-2xl text-cream-dim">{copy.excludedTitle}</h3>
+        <ul class="mt-7 space-y-4">
+          {
+            copy.excluded.map((item) => (
+              <li class="flex items-start gap-3 text-lg leading-snug text-cream-dim">
+                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-coral text-coral">
+                  <Icon name="x" size={13} />
+                </span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

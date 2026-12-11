@@ -1,0 +1,62 @@
+---
+import CloseBand from '@/components/home/CloseBand.astro';
+import OpenSource from '@/components/home/OpenSource.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHeader from '@/components/shared/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { homeCopyFor } from '@/data/home';
+import { moreReposFor, openSourceFor } from '@/data/openSource';
+import { pagesCopyFor } from '@/data/pages';
+import { ogImagePath } from '@/data/site';
+import { githubUrl } from '@/lib/github';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const home = homeCopyFor(locale);
+const pages = pagesCopyFor(locale);
+const copy = pages.openSourceIndex;
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.openSource, path: pathFor(locale, '/open-source') },
+  ]),
+];
+---
+
+<Base title={copy.metaTitle} description={copy.metaDescription} locale={locale} image={ogImagePath(locale, 'open-source')} schema={schema}>
+  <PageHeader crumbs={[{ label: pages.crumbs.home, href: homePath(locale) }]} title={copy.title} highlight={copy.highlight} lead={copy.lead} />
+
+  <OpenSource copy={{ ...home.openSource, title: copy.productsTitle, lead: copy.productsLead }} projects={openSourceFor(locale)} showMore={false} locale={locale} />
+
+  <section class="section border-t border-line" aria-labelledby="more-repos-title">
+    <div class="wrap">
+      <h2 id="more-repos-title" class="h-section reveal">{copy.moreTitle}</h2>
+      <ul class="mt-12 border-t border-line">
+        {
+          moreReposFor(locale).map((repo) => (
+            <li class="border-b border-line">
+              <a
+                href={githubUrl(repo.repo)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group grid gap-3 py-7 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)_auto] md:items-center md:gap-10"
+              >
+                <span class="font-mono text-lg text-cream">{repo.name}</span>
+                <span class="leading-relaxed text-cream-dim">{repo.line}</span>
+                <Icon name="arrow-up-right" size={18} class="text-orange transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CloseBand title={home.close.title} body={home.close.body} cta={home.close.cta} />
+</Base>

@@ -7,6 +7,7 @@ tags: ['mcp', 'claude', 'ai agents', 'internal tools', 'model context protocol']
 authors: ['varmiguemunoz']
 readtime: '7 min read'
 draft: false
+service: 'mcp-server-development'
 ---
 
 Every morning I ask Claude what is pending, and it answers from my real data: today's tasks, the client deliverables that are open, the action items from yesterday's meeting, the deals waiting on a next step. Then it acts on the answer. It moves tasks, logs notes, updates the pipeline and drafts the emails.
@@ -87,6 +88,6 @@ If you have an internal system your team lives in, a CRM, an operations tool or 
 4. **Return less data than you think.** Short lists, detail on demand.
 5. **Put business rules in your data**, not in prompts.
 
-MCP is the same approach behind the [SprintOS](https://www.sprintos.run) server, which lets Claude manage a development board from the terminal. The same layer can sit on top of any client system, so a team works with AI on its own data.
+MCP is the same approach behind the [Sprintos](/open-source/sprintos) server, which lets Claude run every action in the app. The same layer can sit on top of any client system, so a team works with AI on its own data.
 
-You can see Daylios with my other builds on the [homepage](/#more-builds). If you want Claude, or any AI assistant, working directly inside the tools your team already uses, [send me two lines about your setup](/#contact) and I will tell you what an MCP layer would unlock.
+You can see Daylios with my other builds on the [projects page](/projects). If you want Claude, or any AI assistant, working directly inside the tools your team already uses, [send me two lines about your setup](/#contact) and I will tell you what an MCP layer would unlock.

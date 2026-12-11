@@ -1,0 +1,101 @@
+---
+import CloseBand from '@/components/home/CloseBand.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHeader from '@/components/shared/PageHeader.astro';
+import Base from '@/layouts/Base.astro';
+import { homeCopyFor } from '@/data/home';
+import { pagesCopyFor } from '@/data/pages';
+import { findService, servicesFor, startingPointsFor } from '@/data/services';
+import { CAL_LINK, absoluteUrl, ogImagePath } from '@/data/site';
+import { homePath, pathFor, type Locale } from '@/lib/i18n';
+import { PERSON_ID, breadcrumbs } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pages = pagesCopyFor(locale);
+const copy = pages.servicesIndex;
+const close = homeCopyFor(locale).close;
+const services = servicesFor(locale);
+const servicePath = (slug: string) => pathFor(locale, `/services/${slug}`);
+
+const schema = [
+  breadcrumbs([
+    { name: pages.crumbs.home, path: homePath(locale) },
+    { name: pages.crumbs.services, path: pathFor(locale, '/services') },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    url: absoluteUrl(pathFor(locale, '/services')),
+    itemListElement: services.map((service, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Service',
+        name: service.shortName,
+        url: absoluteUrl(servicePath(service.slug)),
+        provider: { '@id': PERSON_ID },
+      },
+    })),
+  },
+];
+---
+
+<Base title={copy.metaTitle} description={copy.metaDescription} locale={locale} image={ogImagePath(locale, 'services')} schema={schema}>
+  <PageHeader crumbs={[{ label: pages.crumbs.home, href: homePath(locale) }]} title={copy.title} highlight={copy.highlight} lead={copy.lead}>
+    <a href={CAL_LINK} target="_blank" rel="noopener noreferrer" data-track="cta_services_header" class="btn-primary mt-9">
+      {pages.bookCall}
+      <Icon name="arrow-right" size={18} />
+    </a>
+  </PageHeader>
+
+  <section class="section border-t border-line" aria-labelledby="start-title">
+    <div class="wrap">
+      <h2 id="start-title" class="h-section reveal">{copy.startTitle}</h2>
+      <ul class="mt-14 border-t border-line">
+        {
+          startingPointsFor(locale).map((point) => (
+            <li class="border-b border-line">
+              <a
+                href={servicePath(point.service)}
+                class="group grid gap-4 py-9 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-center md:gap-10"
+              >
+                <span class="font-mono text-xl text-cream">{point.label}</span>
+                <span class="leading-relaxed text-cream-dim">{point.problem}</span>
+                <span class="flex items-center gap-2 font-semibold text-cream decoration-orange decoration-2 underline-offset-[0.25em] group-hover:underline md:justify-end">
+                  {findService(point.service, locale)?.shortName}
+                  <Icon name="arrow-right" size={18} class="text-orange" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section border-t border-line" aria-labelledby="all-services-title">
+    <div class="wrap">
+      <h2 id="all-services-title" class="h-section reveal">{copy.allTitle}</h2>
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        {
+          services.map((service) => (
+            <a href={servicePath(service.slug)} class="card reveal group flex flex-col transition-colors hover:bg-charcoal-high">
+              <h3 class="h-title">{service.shortName}</h3>
+              <p class="mt-4 leading-relaxed text-cream-dim">{service.lead}</p>
+              <span class="mt-auto flex items-center gap-2 pt-8 font-semibold text-cream">
+                {copy.seeService}
+                <Icon name="arrow-right" size={18} class="text-orange" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CloseBand title={close.title} body={close.body} cta={close.cta} />
+</Base>
