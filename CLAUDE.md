@@ -17,7 +17,7 @@ Always use pnpm.
 ```
 src/
   components/
-    home/      sections of the home funnel (Hero, AgentConsole, Results, Testimonials, ...)
+    home/      sections of the home funnel (Hero, Results, Testimonials, Contact, ...)
     layout/    Nav, Footer, StickyBar, Announcement
     pages/     page compositions shared by both locales (ServicePage, BlogPostPage, ...)
     shared/    Icon, PageHeader, LegalPage
@@ -48,4 +48,4 @@ public/
 
 ## Environment
 
-`LEADS_HUB_TOKEN`, `LEADS_HUB_URL`, `RESEND_API_KEY` and `EMAIL_FROM` are read from the environment (Vercel or `.env`). Never commit secrets.
+The site needs no environment variables. The contact form is a dForms form embedded with `components/shared/LeadForm.astro`; its English and Spanish URLs live in `src/data/site.ts`. Never commit secrets.

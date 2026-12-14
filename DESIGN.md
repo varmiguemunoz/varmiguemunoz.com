@@ -41,6 +41,11 @@ typography:
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.04em"
+  figure-tile:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "2.5rem"
+    fontWeight: 400
+    lineHeight: 1
   title:
     fontFamily: "Departure Mono, ui-monospace, monospace"
     fontSize: "1.71875rem"
@@ -141,7 +146,7 @@ components:
 
 **Creative North Star: "The working desk"**
 
-A dark desk where the work is visible. The first viewport shows an agent doing a real job (a receipt sent on WhatsApp, logged in QuickBooks) next to the offer, and the page reads like a funnel: proof, method, a live qualifying conversation, the companies and open source code, the two questions everyone asks, the guarantee, and one action repeated, book a free discovery call.
+A dark desk where the work is visible. The first viewport puts the contact form next to the offer, and the page reads like a funnel: proof, client reviews in motion, method, the companies and open source code, the two questions everyone asks, the guarantee, and one action repeated, book a free discovery call.
 
 The site belongs to the same family as AliMunozAdvisory, Pintoso and Sprintos: charcoal ground, cream type, one orange for action, the cube isotipo and the Departure Mono display face. It drops mascots and playful voice for a direct, first person, B2B register.
 
@@ -157,7 +162,7 @@ The site belongs to the same family as AliMunozAdvisory, Pintoso and Sprintos: c
 
 Two faces, both self hosted as Latin subsets in `public/fonts`.
 
-- **Departure Mono** carries headings, big figures, prices, the wordmark, console lines and small uppercase marks.
+- **Departure Mono** carries headings, big figures, prices, the wordmark and small uppercase marks.
 - **Montserrat** (variable, 100 to 900) carries every sentence people read: leads, body, lists, form labels and buttons at 600.
 
 Hierarchy comes from Departure size steps and Montserrat weight steps.
@@ -172,15 +177,15 @@ Hierarchy comes from Departure size steps and Montserrat weight steps.
 
 The wrap is 1200px with a 2rem gutter, and sections are up to 7.5rem tall. Section heads use a 1.1fr/0.9fr split, with the heading on the left and the lead on the right.
 
-- **Hero:** copy and trust row on the left, the agent console on the right. It stacks under 1024px.
+- **Hero:** copy and trust row on the left, the contact form card on the right. It stacks under 1024px.
 - **Cases and companies:** ruled ledgers, not card grids.
 - **Process:** the single cream band.
 - **Blog and legal pages:** a single 44rem reading column.
 
 ## Components
 
-- **Agent console (signature, hero):** a raised card with an orange top rule, a live status dot and the incoming WhatsApp message with its attachment. The steps tick in on load, typing dots precede the dusk reply, and output rows sit at the bottom with a replay control.
-- **Qualifying demo (signature, mid page):** a WhatsApp conversation that plays message by message when it scrolls into view, beside a checklist that lights up per answer. It has a replay control. Reduced motion shows everything at once.
+- **Lead form card (hero and contact):** a raised card with an orange top rule holding the dForms contact form (one page, Montserrat, brand colors, no header). The hero card adds a short title and note above the form.
+- **Review rows:** full width rows of review cards (raised charcoal, quote, author, a mono platform chip with a colored dot) mixed with proof tiles. Cards keep a fixed width so each row reads at a steady pace.
 - **Ledger rows:** big Departure figures with a label, the system name, a summary and stack chips.
 - **Scope pair:** an orange bordered "You get" card next to a quiet "You don't get" card.
 - **Stamp:** a dashed sage circle rotated -6deg for the free discovery call and the guarantee.
@@ -193,9 +198,8 @@ The wrap is 1200px with a 2rem gutter, and sections are up to 7.5rem tall. Secti
 Motion lives in a few authored moments:
 
 - Hero words rise, then the highlight box sweeps.
-- The console plays once.
-- The demo plays on scroll.
 - Sections reveal with CSS `animation-timeline: view()` where supported.
+- Client reviews slide in two full width rows in opposite directions, mixed with proof tiles (a figure on orange or mustard, the cube logo). Hovering or touching a card stops only that row where it is; a pause button stops both, and the rows stop while offscreen. Reduced motion shows still rows that scroll by hand.
 
 Content is visible by default without JS and under reduced motion. No GSAP.
 

@@ -4,6 +4,13 @@ export const CAL_LINK = 'https://calendar.app.google/xEg68kiB9HdDzMvv7';
 
 export const CONTACT_EMAIL = 'varmiguemunoz@gmail.com';
 
+const LEAD_FORM_URLS = {
+  en: 'https://app.dforms.ai/9vq82d/f/varmiguemunoz-contact-en',
+  es: 'https://app.dforms.ai/9vq82d/f/varmiguemunoz-contacto-es',
+};
+
+export const leadFormUrl = (locale: 'en' | 'es') => LEAD_FORM_URLS[locale];
+
 export const PERSON = {
   name: 'Miguel Angel Muñoz',
   shortName: 'Miguel Muñoz',

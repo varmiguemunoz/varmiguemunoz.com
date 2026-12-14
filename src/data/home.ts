@@ -12,21 +12,10 @@ export type HomeCopy = {
     primary: string;
     secondary: Link;
     trust: string[];
-  };
-  console: {
-    agent: string;
-    status: string;
-    sender: string;
-    message: string;
-    attachment: string;
-    steps: string[];
-    reply: string;
-    outputs: string[];
-    replay: string;
-    caption: string;
+    form: { title: string; note: string; frameTitle: string };
   };
   work: { title: string; lead: string; readMore: string; cta: string; ctaNote: string };
-  testimonials: { title: string; note: string; more: string };
+  testimonials: { title: string; note: string; more: string; pause: string; play: string };
   process: { title: string; lead: string; steps: { when: string; title: string; body: string }[] };
   companies: { title: string; lead: string; more: Link };
   openSource: { title: string; lead: string; stars: string; code: string; caseStudy: string; more: Link };
@@ -39,7 +28,6 @@ export type HomeCopy = {
     facts: { k: string; v: string }[];
     teamsLabel: string;
     teams: string[];
-    cv: string;
     video: string;
     videoNote: string;
     more: Link;
@@ -52,12 +40,7 @@ export type HomeCopy = {
     callPrompt: string;
     callCta: string;
     points: string[];
-    labels: { name: string; email: string; message: string; send: string; sending: string };
-    placeholders: { name: string; email: string; message: string };
-    errors: { name: string; email: string; message: string; network: string };
-    consent: string;
-    successTitle: string;
-    successBody: string;
+    frameTitle: string;
     emailPrompt: string;
   };
   close: { title: string; body: string; cta: string };
@@ -81,18 +64,11 @@ const en: HomeCopy = {
     primary: 'Book a free discovery call',
     secondary: { label: 'See it running', href: '#work' },
     trust: ['15+ AI systems in production', '10,000+ operations a day', 'Reviewed on Upwork, Google and LinkedIn'],
-  },
-  console: {
-    agent: 'finance-agent',
-    status: 'Live',
-    sender: 'Field team, on WhatsApp',
-    message: 'Receipt from today, materials for the Mesa job',
-    attachment: 'receipt.jpg',
-    steps: ['Read the receipt, $1,284.60', 'Classified as Materials', 'Matched to the Mesa project budget', 'Logged in QuickBooks and Sheets'],
-    reply: 'Logged. $1,284.60 to Materials. The Mesa job is at 62% of its materials budget.',
-    outputs: ['QuickBooks, expense 4821', 'Google Sheets, row 318'],
-    replay: 'Replay',
-    caption: 'Illustrative run written for this page. Client data stays private.',
+    form: {
+      title: 'Tell me what you want to automate.',
+      note: 'Two lines are enough. I reply within 24 hours.',
+      frameTitle: 'Contact form',
+    },
   },
   work: {
     title: 'Three systems, running right now.',
@@ -105,6 +81,8 @@ const en: HomeCopy = {
     title: 'What clients say.',
     note: 'Excerpts from client reviews on Upwork, Google and LinkedIn.',
     more: 'More client reviews',
+    pause: 'Pause reviews',
+    play: 'Play reviews',
   },
   process: {
     title: 'How a project runs.',
@@ -190,8 +168,9 @@ const en: HomeCopy = {
   about: {
     title: 'I’m Miguel.',
     paragraphs: [
-      'AI Integration Engineer. Since 2021 I have shipped 15+ AI systems that handle 10,000+ operations a day, embedded in the CRMs, chat channels and internal tools companies already run on.',
-      'I own the whole stack around the AI: Go and Node.js backends, Next.js frontends and the agents themselves. One engineer, no handoffs and no “that’s out of scope.”',
+      'I help businesses put AI to work. Since 2021, I’ve been building intelligent systems that automate repetitive work, streamline operations, and help teams get more done without adding complexity.',
+      'From automating business processes to building AI assistants that handle sales, customer support, and internal operations, I turn business challenges into practical technology solutions.',
+      'I take projects from idea to implementation, making sure the technology works where your business needs it.',
     ],
     facts: [
       { k: 'Based in', v: 'Medellín, Colombia' },
@@ -201,7 +180,6 @@ const en: HomeCopy = {
     ],
     teamsLabel: 'Recent teams',
     teams: ['Scyllatech', 'Alpha Agent', 'Parrolabs', 'Kamay Catalizadora', 'Diey.io'],
-    cv: 'Download CV (PDF)',
     video: 'Watch the 45 second intro',
     videoNote: 'How I work and who I work with',
     more: { label: 'More about me', href: '/about' },
@@ -244,21 +222,7 @@ const en: HomeCopy = {
     callPrompt: 'Prefer to talk it through?',
     callCta: 'Book a free 30 minute call',
     points: ['No pitch, no commitment', 'English or Spanish'],
-    labels: { name: 'Name', email: 'Work email', message: 'Your two lines', send: 'Send', sending: 'Sending' },
-    placeholders: {
-      name: 'Your name',
-      email: 'you@company.com',
-      message: 'We log every invoice by hand into QuickBooks. I want WhatsApp to do it and flag anything over budget.',
-    },
-    errors: {
-      name: 'Add your name so I know who to reply to.',
-      email: 'That email looks incomplete. Check it and try again.',
-      message: 'Add a little more detail, at least one sentence.',
-      network: 'The message did not go through. Try again in a moment, or email me at the address below.',
-    },
-    consent: 'By sending this, you agree to receive my reply and occasional follow up emails. Unsubscribe anytime.',
-    successTitle: 'Got it. Talk soon.',
-    successBody: 'Your message is in my inbox. Expect a reply within 24 hours.',
+    frameTitle: 'Contact form',
     emailPrompt: 'Or email me directly at',
   },
   close: {
@@ -286,18 +250,11 @@ const es: HomeCopy = {
     primary: 'Agenda una llamada gratis',
     secondary: { label: 'Míralo funcionando', href: '#work' },
     trust: ['15+ sistemas de IA en producción', '10,000+ operaciones al día', 'Reseñas en Upwork, Google y LinkedIn'],
-  },
-  console: {
-    agent: 'agente-finanzas',
-    status: 'En vivo',
-    sender: 'Equipo de obra, por WhatsApp',
-    message: 'Factura de hoy, materiales para la obra de Mesa',
-    attachment: 'factura.jpg',
-    steps: ['Leyó la factura, $1,284.60', 'La clasificó como Materiales', 'La cruzó con el presupuesto de la obra', 'La registró en QuickBooks y Sheets'],
-    reply: 'Listo. $1,284.60 a Materiales. La obra de Mesa va en 62% de su presupuesto de materiales.',
-    outputs: ['QuickBooks, gasto 4821', 'Google Sheets, fila 318'],
-    replay: 'Repetir',
-    caption: 'Ejecución ilustrativa escrita para esta página. Los datos de clientes son privados.',
+    form: {
+      title: 'Cuéntame qué quieres automatizar.',
+      note: 'Con dos líneas basta. Te respondo en menos de 24 horas.',
+      frameTitle: 'Formulario de contacto',
+    },
   },
   work: {
     title: 'Tres sistemas, funcionando ahora mismo.',
@@ -308,8 +265,10 @@ const es: HomeCopy = {
   },
   testimonials: {
     title: 'Lo que dicen los clientes.',
-    note: 'Fragmentos de reseñas de clientes en Upwork, Google y LinkedIn, en su idioma original.',
+    note: 'Fragmentos de reseñas de clientes en Upwork, Google y LinkedIn, traducidos al español.',
     more: 'Más reseñas de clientes',
+    pause: 'Pausar reseñas',
+    play: 'Reanudar reseñas',
   },
   process: {
     title: 'Cómo avanza un proyecto.',
@@ -395,8 +354,9 @@ const es: HomeCopy = {
   about: {
     title: 'Soy Miguel.',
     paragraphs: [
-      'Ingeniero de integración de IA. Desde 2021 he puesto en producción más de 15 sistemas de IA que manejan más de 10,000 operaciones al día, dentro de los CRM, canales de chat y herramientas internas que las empresas ya usan.',
-      'Me encargo de todo el stack alrededor de la IA: backends en Go y Node.js, frontends en Next.js y los agentes. Un solo ingeniero, sin pasar el trabajo de mano en mano y sin “eso no está en el alcance”.',
+      'Ayudo a las empresas a poner la IA a trabajar. Desde 2021 construyo sistemas inteligentes que automatizan el trabajo repetitivo, ordenan la operación y ayudan a los equipos a hacer más sin sumar complejidad.',
+      'Desde automatizar procesos de negocio hasta construir asistentes de IA que atienden ventas, servicio al cliente y operaciones internas, convierto los retos del negocio en soluciones tecnológicas prácticas.',
+      'Llevo cada proyecto de la idea a la implementación y me aseguro de que la tecnología funcione donde tu negocio la necesita.',
     ],
     facts: [
       { k: 'Vivo en', v: 'Medellín, Colombia' },
@@ -406,7 +366,6 @@ const es: HomeCopy = {
     ],
     teamsLabel: 'Equipos recientes',
     teams: ['Scyllatech', 'Alpha Agent', 'Parrolabs', 'Kamay Catalizadora', 'Diey.io'],
-    cv: 'Descargar hoja de vida (PDF)',
     video: 'Mira la presentación de 45 segundos',
     videoNote: 'Cómo trabajo y con quién',
     more: { label: 'Más sobre mí', href: '/about' },
@@ -449,21 +408,7 @@ const es: HomeCopy = {
     callPrompt: '¿Prefieres hablarlo?',
     callCta: 'Agenda una llamada gratis de 30 minutos',
     points: ['Sin presión, sin compromiso', 'En español o en inglés'],
-    labels: { name: 'Nombre', email: 'Correo de trabajo', message: 'Tus dos líneas', send: 'Enviar', sending: 'Enviando' },
-    placeholders: {
-      name: 'Tu nombre',
-      email: 'tu@empresa.com',
-      message: 'Registramos cada factura a mano en QuickBooks. Quiero que WhatsApp lo haga y avise lo que pase del presupuesto.',
-    },
-    errors: {
-      name: 'Escribe tu nombre para saber a quién responderle.',
-      email: 'Ese correo parece incompleto. Revísalo e inténtalo de nuevo.',
-      message: 'Agrega un poco más de detalle, al menos una frase.',
-      network: 'El mensaje no se envió. Inténtalo de nuevo en un momento, o escríbeme al correo de abajo.',
-    },
-    consent: 'Al enviar esto aceptas recibir mi respuesta y algunos correos de seguimiento. Puedes darte de baja cuando quieras.',
-    successTitle: 'Recibido. Hablamos pronto.',
-    successBody: 'Tu mensaje ya está en mi bandeja. Te respondo en menos de 24 horas.',
+    frameTitle: 'Formulario de contacto',
     emailPrompt: 'O escríbeme directamente a',
   },
   close: {

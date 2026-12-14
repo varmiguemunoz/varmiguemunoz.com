@@ -60,19 +60,14 @@ const VIDEO_SRC = 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:746
         {copy.teams.join(', ')}
       </p>
 
-      <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-        <a href="/varmiguemunoz.pdf" target="_blank" rel="noopener" class="link text-sm">
-          {copy.cv}
-        </a>
-        {
-          showMore && (
-            <a href={pathFor(locale, copy.more.href)} class="link text-sm">
-              {copy.more.label}
-              <span aria-hidden="true"> →</span>
-            </a>
-          )
-        }
-      </div>
+      {
+        showMore && (
+          <a href={pathFor(locale, copy.more.href)} class="link mt-8 inline-block text-sm">
+            {copy.more.label}
+            <span aria-hidden="true"> →</span>
+          </a>
+        )
+      }
     </div>
   </div>
 

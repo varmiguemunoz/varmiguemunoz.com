@@ -1,0 +1,19 @@
+---
+import { leadFormUrl } from '@/data/site';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { locale, title, loading = 'lazy' } = Astro.props;
+---
+
+<iframe
+  src={leadFormUrl(locale)}
+  title={title}
+  loading={loading}
+  allow="clipboard-write"
+  class="block h-[680px] w-full border-0 bg-charcoal-raised min-[460px]:h-[595px]"></iframe>

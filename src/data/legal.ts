@@ -182,7 +182,7 @@ This website, www.varmiguemunoz.com, is operated by Bloomilite LLC, 4022 E Green
 
 2. What we collect
 
-When you use the contact form we collect your name, your email and the message you write. When you book a call, the booking is handled by Google Calendar under Google's own privacy policy.
+When you use the contact form we collect your first and last name, your email and the message you write. The form runs on dForms. When you book a call, the booking is handled by Google Calendar under Google's own privacy policy.
 
 We use Vercel Web Analytics and Speed Insights to understand how the site is used and how fast it loads. They collect aggregated, anonymous usage data and do not use cookies to identify you.
 
@@ -192,7 +192,7 @@ We use your contact details to reply to your message, to follow up about your re
 
 4. Who processes it
 
-Your message is stored in our lead management system and our replies are sent through our email provider. These providers process the data on our behalf and only for these purposes.
+Your message is received through dForms, our form provider, and stored in our own lead records in Google Sheets. These providers process the data on our behalf and only for these purposes.
 
 5. Sharing
 
@@ -222,7 +222,7 @@ Este sitio, www.varmiguemunoz.com, es operado por Bloomilite LLC, 4022 E Greenwa
 
 2. Qué datos recogemos
 
-Cuando usas el formulario de contacto recogemos tu nombre, tu correo y el mensaje que escribes. Cuando agendas una llamada, la reserva la gestiona Google Calendar bajo la política de privacidad de Google.
+Cuando usas el formulario de contacto recogemos tu nombre y apellido, tu correo y el mensaje que escribes. El formulario funciona con dForms. Cuando agendas una llamada, la reserva la gestiona Google Calendar bajo la política de privacidad de Google.
 
 Usamos Vercel Web Analytics y Speed Insights para entender cómo se usa el sitio y qué tan rápido carga. Recogen datos de uso agregados y anónimos y no usan cookies para identificarte.
 
@@ -232,7 +232,7 @@ Usamos tus datos de contacto para responder tu mensaje, hacer seguimiento a tu s
 
 4. Quién los procesa
 
-Tu mensaje se guarda en nuestro sistema de gestión de leads y nuestras respuestas se envían a través de nuestro proveedor de correo. Estos proveedores procesan los datos en nuestro nombre y solo para estos fines.
+Tu mensaje llega a través de dForms, nuestro proveedor de formularios, y se guarda en nuestro registro de leads en Google Sheets. Estos proveedores procesan los datos en nuestro nombre y solo para estos fines.
 
 5. Con quién los compartimos
 
@@ -274,13 +274,13 @@ const documents = {
     en: {
       title: 'Privacy Policy',
       description: 'How Bloomilite LLC collects, uses and protects the personal data you share through www.varmiguemunoz.com.',
-      updated: 'Last updated December 11, 2026',
+      updated: 'Last updated December 13, 2026',
       text: privacyEn,
     },
     es: {
       title: 'Política de Privacidad',
       description: 'Cómo Bloomilite LLC recoge, usa y protege los datos personales que compartes a través de www.varmiguemunoz.com.',
-      updated: 'Última actualización: 11 de diciembre de 2026',
+      updated: 'Última actualización: 13 de diciembre de 2026',
       text: privacyEs,
     },
   },

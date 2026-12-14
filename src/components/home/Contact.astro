@@ -1,5 +1,6 @@
 ---
 import Icon from '@/components/shared/Icon.astro';
+import LeadForm from '@/components/shared/LeadForm.astro';
 import type { HomeCopy } from '@/data/home';
 import { CAL_LINK, CONTACT_EMAIL } from '@/data/site';
 import type { Locale } from '@/lib/i18n';
@@ -10,11 +11,9 @@ interface Props {
 }
 
 const { copy, locale } = Astro.props;
-const fieldClass =
-  'block w-full rounded-md border border-line bg-charcoal px-4 py-3.5 text-cream transition-colors placeholder:text-sand/70 focus:border-orange focus:outline-none aria-[invalid=true]:border-coral';
 ---
 
-<section id="contact" class="section border-t border-line" aria-labelledby="contact-title" data-contact>
+<section id="contact" class="section border-t border-line" aria-labelledby="contact-title">
   <div class="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
     <div>
       <h2 id="contact-title" class="h-section reveal">{copy.title}</h2>
@@ -42,181 +41,11 @@ const fieldClass =
 
     <div class="overflow-hidden rounded-lg bg-charcoal-raised">
       <div class="h-[3px] bg-orange"></div>
-      <div class="p-6 md:p-10">
-        <form
-          data-contact-form
-          data-locale={locale}
-          novalidate
-          class="space-y-6"
-          data-error-name={copy.errors.name}
-          data-error-email={copy.errors.email}
-          data-error-message={copy.errors.message}
-          data-error-network={copy.errors.network}
-          data-label-send={copy.labels.send}
-          data-label-sending={copy.labels.sending}
-        >
-          <div>
-            <label for="cf-name" class="mb-2 block text-sm font-semibold">{copy.labels.name}</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-error" class={fieldClass} placeholder={copy.placeholders.name} />
-            <p id="cf-name-error" data-error-for="name" class="mt-2 hidden text-sm text-coral"></p>
-          </div>
-
-          <div>
-            <label for="cf-email" class="mb-2 block text-sm font-semibold">{copy.labels.email}</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-error" class={fieldClass} placeholder={copy.placeholders.email} />
-            <p id="cf-email-error" data-error-for="email" class="mt-2 hidden text-sm text-coral"></p>
-          </div>
-
-          <div>
-            <div class="mb-2 flex items-baseline justify-between">
-              <label for="cf-message" class="block text-sm font-semibold">{copy.labels.message}</label>
-              <span class="font-mono text-xs text-sand" data-char-count aria-hidden="true">0 / 2000</span>
-            </div>
-            <textarea
-              id="cf-message"
-              name="message"
-              rows="5"
-              required
-              minlength="10"
-              maxlength="2000"
-              aria-describedby="cf-message-error"
-              class:list={[fieldClass, 'resize-y leading-relaxed']}
-              placeholder={copy.placeholders.message}></textarea>
-            <p id="cf-message-error" data-error-for="message" class="mt-2 hidden text-sm text-coral"></p>
-          </div>
-
-          <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-            <label for="cf-company-site">Company website</label>
-            <input id="cf-company-site" name="company_website" type="text" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <button type="submit" data-submit data-track="form_submit" class="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70">
-            <span data-submit-label>{copy.labels.send}</span>
-            <Icon name="arrow-right" size={18} />
-          </button>
-
-          <p class="text-xs leading-relaxed text-sand">{copy.consent}</p>
-          <p data-status role="status" aria-live="polite" class="min-h-[1.5rem] text-sm text-coral"></p>
-        </form>
-
-        <div data-contact-success hidden tabindex="-1" class="py-10 text-center focus:outline-none">
-          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-sage text-charcoal">
-            <Icon name="check" size={24} />
-          </span>
-          <p class="mt-6 font-mono text-2xl">{copy.successTitle}</p>
-          <p class="mx-auto mt-3 max-w-[34ch] text-cream-dim">{copy.successBody}</p>
-        </div>
-
-        <p class="mt-6 text-center text-xs text-sand">
-          {copy.emailPrompt}
-          <a href={`mailto:${CONTACT_EMAIL}`} class="text-cream underline decoration-cream/30 hover:decoration-orange">{CONTACT_EMAIL}</a>
-        </p>
-      </div>
+      <LeadForm locale={locale} title={copy.frameTitle} />
+      <p class="px-6 pb-8 text-center text-xs text-sand">
+        {copy.emailPrompt}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-cream underline decoration-cream/30 hover:decoration-orange">{CONTACT_EMAIL}</a>
+      </p>
     </div>
   </div>
 </section>
-
-<script>
-  type Field = 'name' | 'email' | 'message';
-
-  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const FIELDS: Field[] = ['name', 'email', 'message'];
-
-  const root = document.querySelector<HTMLElement>('[data-contact]');
-  const form = root?.querySelector<HTMLFormElement>('[data-contact-form]');
-  const success = root?.querySelector<HTMLElement>('[data-contact-success]');
-  const status = root?.querySelector<HTMLElement>('[data-status]');
-  const submit = root?.querySelector<HTMLButtonElement>('[data-submit]');
-  const submitLabel = root?.querySelector<HTMLElement>('[data-submit-label]');
-  const counter = root?.querySelector<HTMLElement>('[data-char-count]');
-
-  const messageFor = (field: Field) => form?.dataset[`error${field[0].toUpperCase()}${field.slice(1)}`] ?? '';
-
-  const findInvalidFields = (data: Record<Field, string>) =>
-    FIELDS.filter((field) => {
-      if (field === 'name') return !data.name.trim();
-      if (field === 'email') return !EMAIL_PATTERN.test(data.email.trim());
-      return data.message.trim().length < 10;
-    });
-
-  const showError = (field: Field, visible: boolean) => {
-    const input = form?.elements.namedItem(field) as HTMLInputElement | null;
-    const note = form?.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
-    input?.setAttribute('aria-invalid', String(visible));
-    if (!note) return;
-    note.textContent = visible ? messageFor(field) : '';
-    note.classList.toggle('hidden', !visible);
-  };
-
-  const setSending = (sending: boolean) => {
-    if (!submit || !submitLabel || !form) return;
-    submit.disabled = sending;
-    submitLabel.textContent = (sending ? form.dataset.labelSending : form.dataset.labelSend) ?? '';
-  };
-
-  const showSuccess = () => {
-    if (!form || !success) return;
-    form.hidden = true;
-    success.hidden = false;
-    success.focus();
-  };
-
-  const readForm = () => {
-    const values = new FormData(form as HTMLFormElement);
-    return {
-      name: String(values.get('name') ?? ''),
-      email: String(values.get('email') ?? ''),
-      message: String(values.get('message') ?? ''),
-      company_website: String(values.get('company_website') ?? ''),
-      locale: form?.dataset.locale ?? 'en',
-    };
-  };
-
-  const send = async (data: ReturnType<typeof readForm>) => {
-    const response = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    const body = await response.json().catch(() => ({}));
-    return { ok: response.ok, field: body?.field as Field | undefined };
-  };
-
-  const message = form?.elements.namedItem('message') as HTMLTextAreaElement | null;
-  message?.addEventListener('input', () => {
-    if (counter) counter.textContent = `${message.value.length} / 2000`;
-  });
-
-  FIELDS.forEach((field) => {
-    (form?.elements.namedItem(field) as HTMLInputElement | null)?.addEventListener('input', () => showError(field, false));
-  });
-
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (status) status.textContent = '';
-
-    const data = readForm();
-    const invalid = findInvalidFields(data);
-    FIELDS.forEach((field) => showError(field, invalid.includes(field)));
-    if (invalid.length) {
-      (form.elements.namedItem(invalid[0]) as HTMLElement).focus();
-      return;
-    }
-
-    setSending(true);
-    try {
-      const result = await send(data);
-      if (result.ok) return showSuccess();
-      if (result.field) {
-        showError(result.field, true);
-        (form.elements.namedItem(result.field) as HTMLElement).focus();
-        return;
-      }
-      throw new Error('send_failed');
-    } catch {
-      if (status) status.textContent = form.dataset.errorNetwork ?? '';
-    } finally {
-      setSending(false);
-    }
-  });
-</script>

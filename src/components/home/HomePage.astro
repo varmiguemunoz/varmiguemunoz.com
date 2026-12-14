@@ -36,9 +36,9 @@ const ogImage = ogImagePath(locale, 'home');
 
 <Base title={copy.meta.title} description={copy.meta.description} locale={locale} image={ogImage} schema={[faqPage(copy.faq.items)]}>
   <Announcement slot="top" text={copy.announcement.text} link={copy.announcement.link} locale={locale} />
-  <Hero copy={copy.hero} console={copy.console} />
+  <Hero copy={copy.hero} locale={locale} />
   <Results copy={copy.work} cases={casesFor(locale)} locale={locale} />
-  <Testimonials copy={copy.testimonials} />
+  <Testimonials copy={copy.testimonials} locale={locale} />
   <Process copy={copy.process} />
   <Companies title={copy.companies.title} lead={copy.companies.lead} companies={companiesFor(locale)} more={copy.companies.more} locale={locale} />
   <OpenSource copy={copy.openSource} projects={openSourceFor(locale)} locale={locale} />

@@ -1,0 +1,50 @@
+---
+import { platformLabels, type ReviewItem } from '@/data/testimonials';
+
+interface Props {
+  item: ReviewItem;
+}
+
+const { item } = Astro.props;
+
+const platformDots = { google: 'bg-mustard', upwork: 'bg-sage', linkedin: 'bg-dusk' };
+const statTones = { orange: 'bg-orange', mustard: 'bg-mustard' };
+---
+
+{
+  item.kind === 'quote' && (
+    <figure class="group flex w-[18.5rem] flex-col justify-between gap-8 rounded-md border border-line bg-charcoal-raised p-6 transition-colors duration-200 hover:border-orange/60 sm:w-[23.5rem] sm:p-7">
+      <blockquote class="leading-relaxed text-cream-dim transition-colors duration-200 group-hover:text-cream">
+        “{item.testimonial.quote}”
+      </blockquote>
+      <figcaption class="flex items-end justify-between gap-4 text-sm">
+        <span>
+          <span class="block font-semibold text-cream">{item.testimonial.author}</span>
+          {item.testimonial.context && <span class="mt-0.5 block text-sand">{item.testimonial.context}</span>}
+        </span>
+        <span class="inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-xs text-sand">
+          <span class={`h-1.5 w-1.5 rounded-full ${platformDots[item.testimonial.platform]}`} />
+          {platformLabels[item.testimonial.platform]}
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
+{
+  item.kind === 'stat' && (
+    <div class={`flex w-[13rem] flex-col justify-between gap-8 rounded-md p-6 text-charcoal sm:w-[15rem] sm:p-7 ${statTones[item.tone]}`}>
+      <p class="font-mono text-[2.5rem] leading-none">{item.figure}</p>
+      <p class="font-medium leading-snug">{item.label}</p>
+    </div>
+  )
+}
+
+{
+  item.kind === 'brand' && (
+    <div class="flex w-[13rem] flex-col items-center justify-center gap-4 rounded-md border border-line bg-charcoal-high p-6 sm:w-[15rem]">
+      <img src="/logo.webp" alt="" width="56" height="64" loading="lazy" class="h-16 w-auto" />
+      <p class="font-mono text-sm text-sand">{item.label}</p>
+    </div>
+  )
+}

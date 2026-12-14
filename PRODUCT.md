@@ -20,7 +20,7 @@ One engineer who owns the whole stack around the AI: the agents, the backends (G
 
 ## Operating Context
 
-The site is fully bilingual: English at the root and every page and post in Spanish under /es, with hreflang between each pair. Calls are booked through a Google Calendar appointment link; written briefs go through the site contact form. Miguel works in English and Spanish.
+The site is fully bilingual: English at the root and every page and post in Spanish under /es, with hreflang between each pair. Calls are booked through a Google Calendar appointment link; written briefs go through the contact form, a dForms form embedded in the hero and the contact section (English and Spanish versions), with responses sent to the leads Google Sheet. Miguel works in English and Spanish.
 
 ## Capabilities and Constraints
 

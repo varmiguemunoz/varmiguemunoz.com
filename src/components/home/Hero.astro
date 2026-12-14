@@ -1,15 +1,16 @@
 ---
-import AgentConsole from '@/components/home/AgentConsole.astro';
 import Icon from '@/components/shared/Icon.astro';
+import LeadForm from '@/components/shared/LeadForm.astro';
 import type { HomeCopy } from '@/data/home';
 import { CAL_LINK } from '@/data/site';
+import type { Locale } from '@/lib/i18n';
 
 interface Props {
   copy: HomeCopy['hero'];
-  console: HomeCopy['console'];
+  locale: Locale;
 }
 
-const { copy, console: consoleCopy } = Astro.props;
+const { copy, locale } = Astro.props;
 ---
 
 <section class="relative overflow-hidden" aria-labelledby="hero-title">
@@ -49,7 +50,14 @@ const { copy, console: consoleCopy } = Astro.props;
     </div>
 
     <div class="lg:pl-4" data-rise style="--delay:0.35s">
-      <AgentConsole copy={consoleCopy} />
+      <div class="overflow-hidden rounded-lg border border-line bg-charcoal-raised">
+        <div class="h-[3px] bg-orange"></div>
+        <div class="px-5 pt-7">
+          <p class="font-mono text-xl leading-snug text-cream">{copy.form.title}</p>
+          <p class="mt-2 text-sm text-sand">{copy.form.note}</p>
+        </div>
+        <LeadForm locale={locale} title={copy.form.frameTitle} loading="eager" />
+      </div>
     </div>
   </div>
 </section>
