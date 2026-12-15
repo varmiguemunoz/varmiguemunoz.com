@@ -19,6 +19,8 @@ export const blogSlugsEs: Record<string, string> = {
   'rust-for-backend-engineers-honest-review': 'rust-para-ingenieros-backend-opinion-honesta',
   'whatsapp-ai-agents-production-architecture': 'agentes-de-ia-en-whatsapp-en-produccion',
   'whatsapp-to-quickbooks-ai-agent': 'de-whatsapp-a-quickbooks-con-un-agente-de-ia',
+  'whatsapp-ai-agent-for-quotes-and-estimates': 'agente-de-ia-en-whatsapp-para-cotizaciones-y-presupuestos',
+  'after-hours-whatsapp-ai-agent-lead-qualification': 'agente-de-ia-en-whatsapp-fuera-de-horario',
 };
 
 const fixedPairs: Record<string, string> = {

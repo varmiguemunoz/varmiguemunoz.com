@@ -28,8 +28,10 @@
 
 ## Writing
 
-- [How I build WhatsApp AI agents that work in production](https://www.varmiguemunoz.com/blog/whatsapp-ai-agents-production-architecture)
-- [WhatsApp to QuickBooks with an AI agent](https://www.varmiguemunoz.com/blog/whatsapp-to-quickbooks-ai-agent)
+- [WhatsApp AI agents in production: architecture that works](https://www.varmiguemunoz.com/blog/whatsapp-ai-agents-production-architecture)
+- [WhatsApp to QuickBooks integration with an AI agent](https://www.varmiguemunoz.com/blog/whatsapp-to-quickbooks-ai-agent)
+- [WhatsApp AI agent for quotes and estimates](https://www.varmiguemunoz.com/blog/whatsapp-ai-agent-for-quotes-and-estimates)
+- [After-hours WhatsApp AI agent for lead qualification](https://www.varmiguemunoz.com/blog/after-hours-whatsapp-ai-agent-lead-qualification)
 - [RAG over company data: what works in production](https://www.varmiguemunoz.com/blog/rag-over-company-data-production)
 - [Building an MCP server so Claude can run my business](https://www.varmiguemunoz.com/blog/mcp-server-claude-runs-my-business)
 - [All posts](https://www.varmiguemunoz.com/blog)

@@ -183,11 +183,19 @@ const servicesEn: Service[] = [
         a: 'Yes. Voice notes are transcribed and handled like any other message.',
       },
       {
+        q: 'Can the agent answer after hours and book callbacks?',
+        a: 'Yes. It answers at any hour from your own information, qualifies the lead and books a callback on your sales calendar for the next business slot.',
+      },
+      {
+        q: 'Can it give a quote or an estimate?',
+        a: 'It can give an initial range calculated from your own price rules, then book the consultation. Anything that needs judgment goes to a person with the full conversation.',
+      },
+      {
         q: 'I run a small business in Colombia. Is there a ready made option?',
         a: 'Yes. Bloomify, one of my companies, sells a ready made WhatsApp agent for Colombian businesses with prepaid conversation packs and no monthly fee.',
       },
     ],
-    related: ['whatsapp-ai-agents-production-architecture', 'whatsapp-to-quickbooks-ai-agent', 'ai-lead-sourcing-zoominfo-claude-pipedrive'],
+    related: ['whatsapp-ai-agents-production-architecture', 'whatsapp-ai-agent-for-quotes-and-estimates', 'after-hours-whatsapp-ai-agent-lead-qualification'],
   },
   {
     slug: 'mcp-server-development',
@@ -429,11 +437,19 @@ const servicesEs: Service[] = [
         a: 'Sí. Las notas de voz se transcriben y se manejan como cualquier otro mensaje.',
       },
       {
+        q: '¿El agente puede atender fuera de horario y agendar llamadas?',
+        a: 'Sí. Responde a cualquier hora con tu propia información, califica al lead y agenda una llamada en el calendario de ventas para el siguiente horario hábil.',
+      },
+      {
+        q: '¿Puede dar una cotización o un presupuesto?',
+        a: 'Puede dar un rango inicial calculado con tus propias reglas de precios y luego agendar la consulta. Todo lo que requiere criterio pasa a una persona con la conversación completa.',
+      },
+      {
         q: 'Tengo un negocio pequeño en Colombia. ¿Hay una opción lista?',
         a: 'Sí. Bloomify, una de mis empresas, vende un agente de WhatsApp listo para negocios en Colombia, con paquetes de conversaciones prepagados y sin mensualidad.',
       },
     ],
-    related: ['whatsapp-ai-agents-production-architecture', 'whatsapp-to-quickbooks-ai-agent', 'ai-lead-sourcing-zoominfo-claude-pipedrive'],
+    related: ['whatsapp-ai-agents-production-architecture', 'whatsapp-ai-agent-for-quotes-and-estimates', 'after-hours-whatsapp-ai-agent-lead-qualification'],
   },
   {
     slug: 'mcp-server-development',
